@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KING XXX EDITZ | Editorial AI Prompt & Cinema Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-canvas: #F6F5F1;
@@ -24,7 +24,7 @@
       -webkit-font-smoothing: antialiased;
     }
     .font-display {
-      font-family: 'Syne', sans-serif;
+      font-family: 'Space Grotesk', sans-serif;
     }
     .font-code {
       font-family: 'JetBrains Mono', monospace;
@@ -33,12 +33,12 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       box-shadow: 0 4px 20px -4px rgba(20, 20, 22, 0.05);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
     }
     .studio-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       border-color: #141416;
-      box-shadow: 0 18px 35px -10px rgba(20, 20, 22, 0.12);
+      box-shadow: 0 16px 32px -10px rgba(20, 20, 22, 0.12);
     }
     .prompt-blur {
       filter: blur(4px);
@@ -63,57 +63,64 @@
 <body class="min-h-screen flex flex-col justify-between selection:bg-[#E6482E] selection:text-white">
 
   <!-- TOP EDITORIAL NAVIGATION -->
-  <header class="sticky top-0 z-40 bg-[#F6F5F1]/90 backdrop-blur-md border-b border-[#E2DFD7]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-2 sm:gap-4">
-      <!-- Brand Identity -->
-      <div onclick="closePromptDetailPage()" class="flex items-center gap-3 cursor-pointer group">
-        <div class="w-9 h-9 rounded-lg bg-[#141416] text-[#F6F5F1] flex items-center justify-center font-display font-extrabold text-base tracking-tighter group-hover:bg-[#E6482E] transition">
+  <header class="sticky top-0 z-40 bg-[#F6F5F1]/92 backdrop-blur-md border-b border-[#E2DFD7]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Clean Single-Line Brand Identity -->
+      <div onclick="closePromptDetailPage()" class="flex items-center gap-2.5 cursor-pointer group shrink-0">
+        <div class="w-9 h-9 rounded-lg bg-[#141416] text-[#F6F5F1] flex items-center justify-center font-display font-bold text-sm tracking-tight group-hover:bg-[#E6482E] transition">
           KX
         </div>
-        <div>
-          <h1 class="font-display font-extrabold text-sm sm:text-lg tracking-tight text-[#141416]">
+        <div class="leading-none">
+          <h1 class="font-display font-bold text-sm sm:text-base tracking-tight text-[#141416] whitespace-nowrap">
             KING XXX EDITZ
           </h1>
-          <p class="text-[9px] sm:text-[10px] font-semibold text-zinc-500 tracking-[0.18em] uppercase">Cinema & AI Prompt Studio</p>
+          <p class="hidden sm:block text-[10px] font-medium text-zinc-500 tracking-wider uppercase mt-0.5">Prompt & Edit Studio</p>
         </div>
       </div>
 
       <!-- Right Controls -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Token Wallet Badge (Visible when signed in) -->
+        <div id="tokenWalletBadge" onclick="openModal('tokenModal')" class="hidden cursor-pointer px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-[11px] sm:text-xs font-bold flex items-center gap-1 transition whitespace-nowrap" title="Click to buy more tokens">
+          <span>🪙</span>
+          <span id="userTokenCount">100</span>
+          <span class="hidden md:inline">Credits</span>
+        </div>
+
         <!-- 7-Language Selector -->
-        <select id="langSelector" onchange="changeSiteLanguage(this.value)" class="px-2.5 py-1.5 rounded-lg bg-white border border-[#E2DFD7] text-[11px] sm:text-xs font-semibold text-[#141416] focus:outline-none focus:border-[#141416] cursor-pointer">
-          <option value="en">🌐 English</option>
-          <option value="si">🇱🇰 සිංහල</option>
-          <option value="ta">🇮🇳 தமிழ்</option>
-          <option value="hi">🇮🇳 हिन्दी</option>
-          <option value="es">🇪🇸 Español</option>
-          <option value="ar">🇸🇦 العربية</option>
-          <option value="ja">🇯🇵 日本語</option>
+        <select id="langSelector" onchange="changeSiteLanguage(this.value)" class="px-2 py-1.5 rounded-lg bg-white border border-[#E2DFD7] text-[11px] sm:text-xs font-semibold text-[#141416] focus:outline-none focus:border-[#141416] cursor-pointer">
+          <option value="en">🌐 EN</option>
+          <option value="si">🇱🇰 SI</option>
+          <option value="ta">🇮🇳 TA</option>
+          <option value="hi">🇮🇳 HI</option>
+          <option value="es">🇪🇸 ES</option>
+          <option value="ar">🇸🇦 AR</option>
+          <option value="ja">🇯🇵 JA</option>
         </select>
 
         <!-- Admin Studio Button -->
-        <button id="adminNavBtn" onclick="openModal('adminModal')" class="hidden px-2.5 py-1.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold hover:bg-amber-200 transition">
+        <button id="adminNavBtn" onclick="openModal('adminModal')" class="hidden px-2.5 py-1.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold hover:bg-amber-200 transition whitespace-nowrap">
           👑 Studio
         </button>
 
         <!-- VIP Active Pill -->
-        <span id="vipBadge" class="hidden px-3 py-1 rounded-full bg-[#141416] text-amber-300 text-[11px] font-bold tracking-wide">
-          ⚡ VIP MEMBER
+        <span id="vipBadge" class="hidden px-2.5 py-1 rounded-full bg-[#141416] text-amber-300 text-[10px] sm:text-[11px] font-bold tracking-wide whitespace-nowrap">
+          ⚡ VIP
         </span>
 
         <!-- Upgrade VIP Button -->
-        <button id="navUpgradeBtn" onclick="openModal('vipModal')" data-i18n="navVip" class="px-3.5 py-1.5 sm:py-2 rounded-lg bg-[#E6482E] hover:bg-[#cf3b23] text-white text-[11px] sm:text-xs font-bold shadow-sm transition whitespace-nowrap">
-          VIP Pass • $4.99/mo
+        <button id="navUpgradeBtn" onclick="openModal('vipModal')" data-i18n="navVip" class="px-3 py-1.5 rounded-lg bg-[#E6482E] hover:bg-[#cf3b23] text-white text-[11px] sm:text-xs font-bold shadow-sm transition whitespace-nowrap">
+          VIP • $4.99/mo
         </button>
 
         <!-- Auth Buttons -->
-        <button id="loginNavBtn" onclick="openModal('authModal')" data-i18n="navSignIn" class="px-3 py-1.5 sm:py-2 rounded-lg bg-white hover:bg-zinc-100 border border-[#E2DFD7] text-[#141416] text-[11px] sm:text-xs font-bold transition whitespace-nowrap">
+        <button id="loginNavBtn" onclick="openModal('authModal')" data-i18n="navSignIn" class="px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-100 border border-[#E2DFD7] text-[#141416] text-[11px] sm:text-xs font-bold transition whitespace-nowrap">
           Sign In
         </button>
 
         <div id="userMenu" class="hidden flex items-center gap-1.5">
-          <span id="userEmailLabel" class="hidden md:inline text-xs font-medium text-zinc-600 max-w-[120px] truncate"></span>
-          <button onclick="handleLogout()" data-i18n="navLogout" class="px-2.5 py-1.5 rounded-lg bg-zinc-200/80 hover:bg-zinc-300 text-zinc-800 text-xs font-semibold transition">
+          <span id="userEmailLabel" class="hidden xl:inline text-xs font-medium text-zinc-600 max-w-[110px] truncate"></span>
+          <button onclick="handleLogout()" data-i18n="navLogout" class="px-2.5 py-1.5 rounded-lg bg-zinc-200/80 hover:bg-zinc-300 text-zinc-800 text-xs font-semibold transition whitespace-nowrap">
             Logout
           </button>
         </div>
@@ -123,73 +130,77 @@
 
   <!-- ==================== MAIN HOME VIEW ==================== -->
   <main id="homeView" class="flex-grow">
-    <!-- EDITORIAL STUDIO HERO -->
+    <!-- BALANCED EDITORIAL HERO -->
     <section class="border-b border-[#E2DFD7] bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <!-- Left Typography Column -->
         <div class="lg:col-span-8">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F6F5F1] border border-[#E2DFD7] text-[11px] font-bold text-[#E6482E] uppercase tracking-wider mb-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F6F5F1] border border-[#E2DFD7] text-[11px] font-bold text-[#E6482E] uppercase tracking-wider mb-4">
             <span class="w-2 h-2 rounded-full bg-[#E6482E]"></span>
-            <span data-i18n="heroBadge">Daily Curated Veo 3, Sora, Kling & Midjourney Prompts</span>
+            <span data-i18n="heroBadge">Image-to-Image • Image-to-Video • Video-to-Video • Video-to-Image</span>
           </div>
 
-          <h2 data-i18n="heroTitle" class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#141416] leading-[1.08] mb-5">
-            DIRECTOR-GRADE AI PROMPTS FOR MODERN EDITORS.
+          <h2 data-i18n="heroTitle" class="font-display text-2xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-[#141416] leading-[1.15] mb-4">
+            Pro AI Prompts, Reverse-Prompt Extractor & Edit Studio.
           </h2>
 
-          <p data-i18n="heroSubtitle" class="text-zinc-600 text-sm sm:text-base max-w-2xl leading-relaxed mb-8">
-            Skip the trial-and-error. Inspect real Before & After transformations, copy production-tested visual + Sound FX prompts, and launch straight into ChatGPT, Gemini, or Kling AI.
+          <p data-i18n="heroSubtitle" class="text-zinc-600 text-sm sm:text-base max-w-2xl leading-relaxed mb-6">
+            Inspect Before & After results, copy visual + Sound FX prompts, extract reverse prompts from edited photos or videos, and generate inside the studio with free welcome tokens.
           </p>
 
-          <div class="flex flex-wrap items-center gap-3">
-            <button onclick="openModal('vipModal')" data-i18n="heroCtaVip" class="px-6 py-3.5 rounded-xl bg-[#141416] hover:bg-[#E6482E] text-white font-bold text-xs sm:text-sm shadow-md transition">
-              Unlock All Prompts — $4.99/mo →
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <button onclick="openModal('vipModal')" data-i18n="heroCtaVip" class="px-5 py-3 rounded-xl bg-[#141416] hover:bg-[#E6482E] text-white font-bold text-xs sm:text-sm shadow-sm transition">
+              Unlock VIP Pass — $4.99/mo →
             </button>
-            <a href="#vault" data-i18n="heroCtaBrowse" class="px-6 py-3.5 rounded-xl bg-[#F6F5F1] hover:bg-[#ECEAE2] border border-[#E2DFD7] text-[#141416] font-bold text-xs sm:text-sm transition">
-              Explore Prompt Archive
-            </a>
+            <button onclick="openStudioWorkspace('reverse')" class="px-5 py-3 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 text-[#E6482E] font-bold text-xs sm:text-sm transition">
+              🔍 Reverse Prompt From Photo/Video
+            </button>
+            <button onclick="openStudioWorkspace('create')" class="px-5 py-3 rounded-xl bg-[#F6F5F1] hover:bg-[#ECEAE2] border border-[#E2DFD7] text-[#141416] font-bold text-xs sm:text-sm transition">
+              ✨ AI Edit Studio & Library
+            </button>
           </div>
         </div>
 
         <!-- Right Studio Specs Card -->
         <div class="lg:col-span-4">
-          <div class="rounded-2xl bg-[#F6F5F1] border border-[#E2DFD7] p-6 space-y-4">
+          <div class="rounded-2xl bg-[#F6F5F1] border border-[#E2DFD7] p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between border-b border-[#E2DFD7] pb-3">
-              <span class="text-[11px] font-bold uppercase tracking-widest text-zinc-500">Studio Edition 2026</span>
-              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">● LIVE VAULT</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Studio Edition 2026</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">● 100 FREE CREDITS</span>
             </div>
             <div class="grid grid-cols-2 gap-4">
               <div>
-                <p class="font-display text-2xl font-extrabold text-[#141416]">4K / 60fps</p>
-                <p class="text-xs text-zinc-500">Visual & Audio FX Prompts</p>
+                <p class="font-display text-xl sm:text-2xl font-bold text-[#141416]">4 Workflows</p>
+                <p class="text-xs text-zinc-500">Img/Vid ↔ Img/Vid</p>
               </div>
               <div>
-                <p class="font-display text-2xl font-extrabold text-[#E6482E]">24/7 Voice</p>
-                <p class="text-xs text-zinc-500">7-Language AI Support Agent</p>
+                <p class="font-display text-xl sm:text-2xl font-bold text-[#E6482E]">7 Langs</p>
+                <p class="text-xs text-zinc-500">24/7 Voice AI Care</p>
               </div>
             </div>
             <p class="text-xs text-zinc-600 leading-relaxed pt-2 border-t border-[#E2DFD7]">
-              Speak or type in any of our 7 languages to the 24/7 Voice Support Agent in the bottom corner—it replies in your exact spoken language.
+              Upload any edited photo or video to extract its reverse prompt, or save your generated prompts & media directly into your account library.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FILTER & SEARCH BAR -->
-    <section id="vault" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-16">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-5 border-b border-[#E2DFD7]">
+    <!-- FILTER & SEARCH BAR (WITH 4 WORKFLOW CATEGORIES) -->
+    <section id="vault" class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-16">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8 pb-5 border-b border-[#E2DFD7]">
         <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
-          <button onclick="setCategory('ALL')" data-cat="ALL" data-i18n="catAll" class="cat-btn active px-4 py-2 rounded-lg text-xs font-bold bg-[#141416] text-white transition">All Prompts</button>
-          <button onclick="setCategory('AI Video')" data-cat="AI Video" data-i18n="catVideo" class="cat-btn px-4 py-2 rounded-lg text-xs font-bold bg-white border border-[#E2DFD7] text-zinc-700 hover:border-[#141416] transition">🎬 AI Video + Sound</button>
-          <button onclick="setCategory('Gaming & 4K')" data-cat="Gaming & 4K" data-i18n="catGaming" class="cat-btn px-4 py-2 rounded-lg text-xs font-bold bg-white border border-[#E2DFD7] text-zinc-700 hover:border-[#141416] transition">🎮 Gaming & 4K</button>
-          <button onclick="setCategory('Image & Art')" data-cat="Image & Art" data-i18n="catImage" class="cat-btn px-4 py-2 rounded-lg text-xs font-bold bg-white border border-[#E2DFD7] text-zinc-700 hover:border-[#141416] transition">🎨 Image & Art</button>
-          <button onclick="setCategory('FREE')" data-cat="FREE" data-i18n="catFree" class="cat-btn px-4 py-2 rounded-lg text-xs font-bold bg-emerald-50 border border-emerald-300 text-emerald-800 hover:bg-emerald-100 transition">🎁 Free Samples</button>
+          <button onclick="setCategory('ALL')" data-cat="ALL" data-i18n="catAll" class="cat-btn active px-3.5 py-2 rounded-lg text-xs font-bold bg-[#141416] text-white transition">All</button>
+          <button onclick="setCategory('Image to Image')" data-cat="Image to Image" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-white border border-[#E2DFD7] text-zinc-700 hover:border-[#141416] transition">🖼️ Image to Image</button>
+          <button onclick="setCategory('Image to Video')" data-cat="Image to Video" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-white border border-[#E2DFD7] text-zinc-700 hover:border-[#141416] transition">🎬 Image to Video</button>
+          <button onclick="setCategory('Video to Video')" data-cat="Video to Video" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-white border border-[#E2DFD7] text-zinc-700 hover:border-[#141416] transition">🎞️ Video to Video</button>
+          <button onclick="setCategory('Video to Image')" data-cat="Video to Image" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-white border border-[#E2DFD7] text-zinc-700 hover:border-[#141416] transition">📸 Video to Image</button>
+          <button onclick="setCategory('FREE')" data-cat="FREE" data-i18n="catFree" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-50 border border-emerald-300 text-emerald-800 hover:bg-emerald-100 transition">🎁 Free</button>
         </div>
 
-        <div class="relative w-full md:w-72">
-          <input type="text" id="searchInput" oninput="renderPrompts()" placeholder="Search prompts, sound FX, tools..." class="w-full pl-4 pr-10 py-2.5 rounded-xl bg-white border border-[#E2DFD7] text-xs sm:text-sm text-[#141416] placeholder-zinc-400 focus:outline-none focus:border-[#141416]" />
-          <span class="absolute right-3.5 top-2.5 text-zinc-400 text-sm">🔍</span>
+        <div class="relative w-full lg:w-72">
+          <input type="text" id="searchInput" oninput="renderPrompts()" placeholder="Search prompts, workflows, sound FX..." class="w-full pl-4 pr-10 py-2 rounded-xl bg-white border border-[#E2DFD7] text-xs sm:text-sm text-[#141416] placeholder-zinc-400 focus:outline-none focus:border-[#141416]" />
+          <span class="absolute right-3.5 top-2 text-zinc-400 text-sm">🔍</span>
         </div>
       </div>
 
@@ -202,7 +213,6 @@
 
   <!-- ==================== DEDICATED SINGLE-PROMPT PAGE VIEW ==================== -->
   <section id="promptDetailView" class="hidden flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
-    <!-- Top Bar -->
     <div class="flex items-center justify-between gap-3 mb-6">
       <button onclick="closePromptDetailPage()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-zinc-100 border border-[#E2DFD7] text-xs sm:text-sm font-bold text-[#141416] flex items-center gap-2 shadow-sm transition">
         ← Back to Prompt Archive
@@ -210,41 +220,39 @@
       <div id="detailBadgeArea"></div>
     </div>
 
-    <!-- Main Editorial Detail Sheet -->
     <div class="rounded-3xl bg-white border border-[#E2DFD7] p-6 sm:p-10 shadow-sm space-y-8">
-      <!-- Header Info -->
       <div class="border-b border-[#E2DFD7] pb-6">
         <div class="flex flex-wrap items-center gap-2 mb-3">
           <span id="detailCategory" class="px-3 py-1 rounded-md bg-[#F6F5F1] border border-[#E2DFD7] text-[#141416] text-xs font-bold"></span>
           <span id="detailTool" class="px-3 py-1 rounded-md bg-orange-50 text-[#E6482E] border border-orange-200 text-xs font-semibold"></span>
         </div>
-        <h2 id="detailTitle" class="font-display text-2xl sm:text-4xl font-extrabold text-[#141416] leading-tight"></h2>
+        <h2 id="detailTitle" class="font-display text-2xl sm:text-4xl font-bold text-[#141416] leading-tight"></h2>
       </div>
 
       <!-- BEFORE & AFTER TRANSFORMATION SHOWCASE -->
       <div>
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#141416]">Before & After Studio Comparison</h3>
+          <h3 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#141416]">Before & After Studio Comparison</h3>
           <span class="text-[11px] font-medium text-zinc-500">Original Reference vs. AI Output</span>
         </div>
-
-        <div id="detailMediaGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <!-- Injected dynamically -->
-        </div>
+        <div id="detailMediaGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
       </div>
 
       <!-- MASTER PROMPT BOX -->
       <div class="rounded-2xl bg-[#F6F5F1] border border-[#E2DFD7] p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-[#141416]">📋 Master AI Prompt (Visual + Sound FX)</span>
-          <button id="detailCopyBtn" class="px-4 py-2 rounded-xl bg-[#141416] hover:bg-[#E6482E] text-white font-bold text-xs shadow-sm transition">
-            📋 Copy Full Prompt
-          </button>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#141416]">📋 Master AI Prompt (Visual + Sound FX)</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="detailUseInStudioBtn" class="px-3.5 py-2 rounded-xl bg-[#E6482E] hover:bg-[#cf3b23] text-white font-bold text-xs shadow-sm transition">
+              ✨ Edit in Studio (Credits)
+            </button>
+            <button id="detailCopyBtn" class="px-4 py-2 rounded-xl bg-[#141416] hover:bg-zinc-800 text-white font-bold text-xs shadow-sm transition">
+              📋 Copy Full Prompt
+            </button>
+          </div>
         </div>
 
-        <div id="detailPromptBox" class="text-xs sm:text-sm text-[#141416] leading-relaxed font-code bg-white p-4 sm:p-5 rounded-xl border border-[#E2DFD7]">
-          <!-- Prompt text or locked preview -->
-        </div>
+        <div id="detailPromptBox" class="text-xs sm:text-sm text-[#141416] leading-relaxed font-code bg-white p-4 sm:p-5 rounded-xl border border-[#E2DFD7]"></div>
 
         <div id="detailUnlockCta" class="hidden mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-xl bg-white border border-orange-300">
           <p class="text-xs text-[#141416] font-semibold">🔒 Unlock this complete prompt + 1-click AI tool launchers</p>
@@ -261,7 +269,7 @@
 
       <!-- FULL DESCRIPTION & WORKFLOW GUIDE -->
       <div class="rounded-2xl bg-white border border-[#E2DFD7] p-5 sm:p-6 space-y-3">
-        <h3 class="text-sm sm:text-base font-extrabold text-[#141416] flex items-center gap-2">
+        <h3 class="text-sm sm:text-base font-bold text-[#141416] flex items-center gap-2">
           📖 Full Prompt Breakdown & Creation Guide
         </h3>
         <p id="detailDescription" class="text-xs sm:text-sm text-zinc-700 leading-relaxed whitespace-pre-line"></p>
@@ -269,40 +277,37 @@
 
       <!-- DIRECT AI AGENT LAUNCHERS (ChatGPT, Gemini, Kling AI) -->
       <div class="rounded-2xl bg-[#141416] text-white p-6 sm:p-7">
-        <h3 class="font-display text-base sm:text-lg font-extrabold text-white mb-1">🚀 Launch Directly in AI Agents</h3>
+        <h3 class="font-display text-base sm:text-lg font-bold text-white mb-1">🚀 Launch Directly in AI Agents</h3>
         <p class="text-xs text-zinc-400 mb-5">Your unlocked prompt copies automatically when you click any AI platform below:</p>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <!-- ChatGPT -->
           <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" onclick="autoCopyBeforeLaunch()" class="p-4 rounded-xl bg-white/10 hover:bg-emerald-500/20 border border-white/15 hover:border-emerald-400 flex items-center justify-between group transition">
             <div class="flex items-center gap-3">
               <span class="text-2xl">🤖</span>
               <div>
-                <p class="text-xs font-extrabold text-white">Open in ChatGPT</p>
+                <p class="text-xs font-bold text-white">Open in ChatGPT</p>
                 <p class="text-[10px] text-zinc-400">DALL·E 3 / Sora / GPT-4o</p>
               </div>
             </div>
             <span class="text-emerald-400 font-bold group-hover:translate-x-1 transition">↗</span>
           </a>
 
-          <!-- Google Gemini -->
           <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" onclick="autoCopyBeforeLaunch()" class="p-4 rounded-xl bg-white/10 hover:bg-sky-500/20 border border-white/15 hover:border-sky-400 flex items-center justify-between group transition">
             <div class="flex items-center gap-3">
               <span class="text-2xl">✨</span>
               <div>
-                <p class="text-xs font-extrabold text-white">Open in Gemini</p>
+                <p class="text-xs font-bold text-white">Open in Gemini</p>
                 <p class="text-[10px] text-zinc-400">Imagen 3 / Veo Video AI</p>
               </div>
             </div>
             <span class="text-sky-400 font-bold group-hover:translate-x-1 transition">↗</span>
           </a>
 
-          <!-- Kling AI -->
           <a href="https://klingai.com/" target="_blank" rel="noopener noreferrer" onclick="autoCopyBeforeLaunch()" class="p-4 rounded-xl bg-white/10 hover:bg-amber-500/20 border border-white/15 hover:border-amber-400 flex items-center justify-between group transition">
             <div class="flex items-center gap-3">
               <span class="text-2xl">🎬</span>
               <div>
-                <p class="text-xs font-extrabold text-white">Open in Kling AI</p>
+                <p class="text-xs font-bold text-white">Open in Kling AI</p>
                 <p class="text-[10px] text-zinc-400">4K Image-to-Video Studio</p>
               </div>
             </div>
@@ -313,17 +318,165 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="border-t border-[#E2DFD7] bg-white py-8 px-4 text-center text-xs text-zinc-500">
-    <p class="font-display text-[#141416] font-extrabold tracking-wider mb-1">KING XXX EDITZ</p>
-    <p>© 2026 KING XXX EDITZ Studio. All Rights Reserved. Payments securely processed via Gumroad.</p>
-  </footer>
+  <!-- ==================== AI STUDIO WORKSPACE MODAL (REVERSE PROMPT + CREATE + LIBRARY) ==================== -->
+  <div id="studioWorkspaceModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white border border-[#E2DFD7] rounded-3xl max-w-2xl w-full p-5 sm:p-8 relative my-6 shadow-2xl">
+      <button onclick="closeModal('studioWorkspaceModal')" class="absolute top-5 right-5 text-zinc-400 hover:text-[#141416] text-lg">✕</button>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pr-8">
+        <div>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-[#141416]">✨ KING AI EDIT STUDIO & LIBRARY</h3>
+          <p class="text-xs text-zinc-500">Reverse-engineer prompts from edited media, generate edits with tokens, and save to your library.</p>
+        </div>
+        <button onclick="closeModal('studioWorkspaceModal'); openModal('tokenModal');" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-xs font-bold">
+          🪙 <span id="studioModalTokenCount">100</span> Credits (+ Buy)
+        </button>
+      </div>
+
+      <!-- Optional Session Mastermind Key (Local Browser Only, Not Committed to GitHub) -->
+      <div class="mb-4 p-3 rounded-2xl bg-[#F6F5F1] border border-[#E2DFD7] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="text-[11px] text-zinc-600">
+          <strong class="text-[#141416]">🧠 KING MASTERMIND AI:</strong> Active in Prompt & Edit Studio (local session key optional).
+        </div>
+        <div class="flex items-center gap-1.5">
+          <input type="password" id="sessionMastermindKeyInput" placeholder="Session AI Key (optional)" class="px-2.5 py-1.5 rounded-lg bg-white border border-[#E2DFD7] text-[11px] text-[#141416] w-40 sm:w-44 focus:outline-none focus:border-[#141416]" />
+          <button type="button" onclick="applySessionMastermindKey()" class="px-2.5 py-1.5 rounded-lg bg-[#141416] hover:bg-[#E6482E] text-white text-[11px] font-bold transition">
+            Set
+          </button>
+        </div>
+      </div>
+
+      <!-- Workspace Tabs -->
+      <div class="grid grid-cols-3 gap-1.5 mb-5 bg-[#F6F5F1] p-1 rounded-xl border border-[#E2DFD7]">
+        <button onclick="switchStudioTab('reverse')" id="wsTabReverse" class="py-2 rounded-lg bg-[#141416] text-white font-bold text-[11px] sm:text-xs transition">🔍 Reverse Prompt</button>
+        <button onclick="switchStudioTab('create')" id="wsTabCreate" class="py-2 rounded-lg text-zinc-600 font-bold text-[11px] sm:text-xs transition">🎬 Create (Credits)</button>
+        <button onclick="switchStudioTab('library')" id="wsTabLibrary" class="py-2 rounded-lg text-zinc-600 font-bold text-[11px] sm:text-xs transition">📚 My Library</button>
+      </div>
+
+      <!-- TAB 1: REVERSE PROMPT EXTRACTOR FROM EDITED PHOTO OR VIDEO -->
+      <div id="wsPanelReverse" class="space-y-4">
+        <div class="p-3.5 rounded-2xl bg-orange-50 border border-orange-200 text-xs text-zinc-700">
+          <strong class="text-[#E6482E]">How it works:</strong> Upload an edited photo or video that a user wants the prompt for. Our AI Reverse-Prompt Agent analyzes the visual style, lighting, motion, and sound FX and reconstructs the exact prompt (costs <strong>2 Tokens</strong>; free preview for guests).
+        </div>
+
+        <div>
+          <label class="text-xs font-bold text-[#141416] block mb-1.5">1. Upload Edited Photo or Video</label>
+          <input type="file" id="reverseMediaFile" accept="image/*,video/*" onchange="handleReverseFilePreview(event)" class="w-full text-xs text-zinc-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#141416] file:text-white hover:file:bg-[#E6482E] cursor-pointer" />
+          <div id="reverseMediaPreviewBox" class="hidden mt-3 rounded-2xl overflow-hidden border border-[#E2DFD7] bg-[#141416] max-h-52 flex items-center justify-center"></div>
+        </div>
+
+        <div>
+          <label class="text-xs font-bold text-[#141416] block mb-1.5">2. Target Workflow Style (Optional Hint)</label>
+          <select id="reverseWorkflowHint" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F5F1] border border-[#E2DFD7] text-xs font-semibold text-[#141416]">
+            <option value="Auto-Detect (Photo / Video)">Auto-Detect Style & Sound FX</option>
+            <option value="Image to Image">Image to Image</option>
+            <option value="Image to Video">Image to Video</option>
+            <option value="Video to Video">Video to Video</option>
+            <option value="Video to Image">Video to Image</option>
+          </select>
+        </div>
+
+        <button onclick="extractReversePrompt()" class="w-full py-3 rounded-xl bg-[#E6482E] hover:bg-[#cf3b23] text-white font-bold text-xs sm:text-sm shadow-sm transition">
+          🔍 Extract Prompt From Edited Media (5 Credits)
+        </button>
+
+        <div id="reverseResultBox" class="hidden rounded-2xl bg-[#F6F5F1] border border-[#E2DFD7] p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#141416]">Extracted Prompt</span>
+            <div class="flex items-center gap-2">
+              <button onclick="copyExtractedReversePrompt()" class="px-3 py-1.5 rounded-lg bg-[#141416] text-white text-[11px] font-bold">📋 Copy</button>
+              <button onclick="saveExtractedToLibrary()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">💾 Save to Library</button>
+            </div>
+          </div>
+          <p id="reversePromptOutput" class="font-code text-xs text-[#141416] bg-white p-3.5 rounded-xl border border-[#E2DFD7] leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- TAB 2: IN-SITE AI EDIT & CREATION AGENT (TOKEN BASED) -->
+      <div id="wsPanelCreate" class="hidden space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-bold text-[#141416] block mb-1">Workflow Category</label>
+            <select id="studioCreateMode" onchange="updateTokenCostLabel()" class="w-full px-3 py-2.5 rounded-xl bg-[#F6F5F1] border border-[#E2DFD7] text-xs font-semibold text-[#141416]">
+              <option value="Image to Image">🖼️ Image to Image (10 Credits)</option>
+              <option value="Image to Video">🎬 Image to Video (25 Credits)</option>
+              <option value="Video to Video">🎞️ Video to Video (25 Credits)</option>
+              <option value="Video to Image">📸 Video to Image (10 Credits)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-[#141416] block mb-1">Source Photo or Video</label>
+            <input type="file" id="studioSourceFile" accept="image/*,video/*" onchange="handleStudioSourcePreview(event)" class="w-full text-xs text-zinc-600 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#F6F5F1] file:text-[#141416] border border-[#E2DFD7] rounded-xl" />
+          </div>
+        </div>
+
+        <div id="studioSourcePreviewBox" class="hidden rounded-xl overflow-hidden border border-[#E2DFD7] bg-[#141416] max-h-40 flex items-center justify-center"></div>
+
+        <div>
+          <label class="text-xs font-bold text-[#141416] block mb-1">Prompt (Visual + Sound FX)</label>
+          <textarea id="studioCreatePrompt" rows="3" placeholder="Enter your prompt or open a prompt page and click 'Edit in Studio'..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F5F1] border border-[#E2DFD7] font-code text-xs text-[#141416] focus:outline-none focus:border-[#141416]"></textarea>
+        </div>
+
+        <button id="studioGenerateBtn" onclick="runStudioCreation()" class="w-full py-3 rounded-xl bg-[#141416] hover:bg-[#E6482E] text-white font-bold text-xs sm:text-sm transition">
+          ✨ Generate & Save to My Library (10 Credits)
+        </button>
+
+        <div id="studioCreationResult" class="hidden rounded-2xl bg-[#F6F5F1] border border-[#E2DFD7] p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-800">✅ Saved to Your Account Library</span>
+            <button onclick="switchStudioTab('library')" class="text-[11px] font-bold text-[#E6482E] underline">Open My Library →</button>
+          </div>
+          <div id="studioCreationMedia" class="rounded-xl overflow-hidden border border-[#E2DFD7] bg-[#141416] max-h-56"></div>
+          <p id="studioCreationPromptText" class="font-code text-[11px] text-zinc-700 bg-white p-3 rounded-xl border border-[#E2DFD7]"></p>
+        </div>
+      </div>
+
+      <!-- TAB 3: USER'S PERSONAL SAVED LIBRARY (PROMPTS, PHOTOS & VIDEOS) -->
+      <div id="wsPanelLibrary" class="hidden space-y-3">
+        <div class="flex items-center justify-between">
+          <p class="text-xs text-zinc-600">All prompts, photos, and videos you create or save are stored in your account library.</p>
+          <span id="libraryItemCount" class="px-2.5 py-0.5 rounded-full bg-[#F6F5F1] border border-[#E2DFD7] text-[11px] font-bold text-[#141416]">0 items</span>
+        </div>
+        <div id="userLibraryList" class="space-y-3 max-h-96 overflow-y-auto pr-1">
+          <!-- Saved items injected dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOKEN PACK PURCHASE MODAL ==================== -->
+  <div id="tokenModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-[#E2DFD7] rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
+      <button onclick="closeModal('tokenModal')" class="absolute top-5 right-5 text-zinc-400 hover:text-[#141416] text-lg">✕</button>
+      <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase">Studio Credits</span>
+      <h3 class="font-display text-2xl font-bold text-[#141416] mt-3 mb-1">TOP UP EDIT CREDITS</h3>
+      <p class="text-xs text-zinc-500 mb-5">New accounts start with <strong>100 Free Credits</strong>. Buy extra tokens for photo/video edits & reverse-prompt extraction.</p>
+
+      <div class="space-y-3 mb-5">
+        <div class="p-3.5 rounded-2xl bg-[#F6F5F1] border border-[#E2DFD7] flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-[#141416]">Starter Pack — 100 Credits</p>
+            <p class="text-[11px] text-zinc-500">10 photo edits or 4 video edits</p>
+          </div>
+          <button onclick="buyTokenPack(100)" class="px-3.5 py-2 rounded-xl bg-[#141416] hover:bg-[#E6482E] text-white text-xs font-bold transition">$4.99</button>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-[#F6F5F1] border border-[#E2DFD7] flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-[#141416]">Pro Pack — 300 Credits</p>
+            <p class="text-[11px] text-zinc-500">30 photo edits or 12 video edits</p>
+          </div>
+          <button onclick="buyTokenPack(300)" class="px-3.5 py-2 rounded-xl bg-[#E6482E] hover:bg-[#cf3b23] text-white text-xs font-bold transition">$9.99</button>
+        </div>
+      </div>
+      <p class="text-[11px] text-zinc-500 text-center">After checkout, Admin Studio can credit tokens directly to your account email.</p>
+    </div>
+  </div>
 
   <!-- ==================== 24/7 MULTILINGUAL AI VOICE & CHAT CUSTOMER CARE AGENT ==================== -->
   <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
-    <div id="aiChatWindow" class="hidden mb-3 w-[340px] sm:w-[390px] rounded-2xl bg-white border border-[#141416] shadow-2xl overflow-hidden flex flex-col">
-      <!-- Voice Agent Header -->
-      <div class="px-4 py-3.5 bg-[#141416] text-white flex items-center justify-between">
+    <div id="aiChatWindow" class="hidden mb-3 w-[335px] sm:w-[380px] rounded-2xl bg-white border border-[#141416] shadow-2xl overflow-hidden flex flex-col">
+      <div class="px-4 py-3 bg-[#141416] text-white flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-lg bg-[#E6482E] flex items-center justify-center text-sm font-bold">
             🎙️
@@ -336,7 +489,6 @@
           </div>
         </div>
         <div class="flex items-center gap-1.5">
-          <!-- Auto Voice Reply Toggle -->
           <button id="voiceOutputToggleBtn" onclick="toggleVoiceAutoSpeak()" title="Toggle Voice Replies" class="px-2 py-1 rounded-md bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[10px] font-bold hover:bg-emerald-500/30 transition">
             🔊 Voice ON
           </button>
@@ -344,23 +496,19 @@
         </div>
       </div>
 
-      <!-- Live Voice Status Banner -->
       <div id="voiceListeningBar" class="hidden px-4 py-2 bg-[#E6482E] text-white text-[11px] font-bold flex items-center justify-between">
         <span id="voiceListeningText">🎙️ Listening... Speak in your language</span>
         <button onclick="stopVoiceRecognition()" class="underline text-[10px]">Stop</button>
       </div>
 
-      <!-- Messages Stream -->
       <div id="aiChatMessages" class="p-4 h-72 overflow-y-auto space-y-3 text-xs bg-[#F6F5F1]"></div>
 
-      <!-- Quick Action Chips -->
       <div class="px-3 py-2 border-t border-[#E2DFD7] flex gap-1.5 overflow-x-auto bg-white">
         <button onclick="sendQuickSupport('VIP Pass')" class="px-2.5 py-1 rounded-full bg-[#F6F5F1] hover:bg-[#141416] hover:text-white border border-[#E2DFD7] text-[10px] font-semibold text-[#141416] whitespace-nowrap transition">⚡ VIP Pass</button>
-        <button onclick="sendQuickSupport('Payment')" class="px-2.5 py-1 rounded-full bg-[#F6F5F1] hover:bg-[#141416] hover:text-white border border-[#E2DFD7] text-[10px] font-semibold text-[#141416] whitespace-nowrap transition">💳 Payment</button>
+        <button onclick="sendQuickSupport('Tokens')" class="px-2.5 py-1 rounded-full bg-[#F6F5F1] hover:bg-[#141416] hover:text-white border border-[#E2DFD7] text-[10px] font-semibold text-[#141416] whitespace-nowrap transition">🪙 Tokens</button>
         <button onclick="sendQuickSupport('Prompts & Sound')" class="px-2.5 py-1 rounded-full bg-[#F6F5F1] hover:bg-[#141416] hover:text-white border border-[#E2DFD7] text-[10px] font-semibold text-[#141416] whitespace-nowrap transition">🔊 Prompts + Sound</button>
       </div>
 
-      <!-- Voice Mic + Text Input Bar -->
       <form onsubmit="handleUserChatSubmit(event)" class="p-2.5 border-t border-[#E2DFD7] bg-white flex items-center gap-2">
         <button type="button" id="voiceMicBtn" onclick="startVoiceConversation()" title="Speak to AI Agent" class="w-9 h-9 shrink-0 rounded-xl bg-[#F6F5F1] hover:bg-[#E6482E] hover:text-white border border-[#E2DFD7] text-[#141416] flex items-center justify-center text-base transition">
           🎤
@@ -372,21 +520,18 @@
       </form>
     </div>
 
-    <!-- Floating Voice & Chat Toggle Button -->
     <button onclick="toggleAIChat()" class="px-4 py-3 rounded-full bg-[#141416] hover:bg-[#E6482E] text-white font-bold text-xs shadow-xl flex items-center gap-2 transition">
       <span class="text-base">🎙️</span>
       <span id="aiFloatingBtnText">24/7 AI Voice Care</span>
     </button>
   </div>
 
-  <!-- ==================== MODALS ==================== -->
-
-  <!-- 1. AUTH MODAL -->
+  <!-- ==================== AUTH, VIP & SINGLE UNLOCK MODALS ==================== -->
   <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white border border-[#E2DFD7] rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
       <button onclick="closeModal('authModal')" class="absolute top-5 right-5 text-zinc-400 hover:text-[#141416] text-lg">✕</button>
-      <h3 class="font-display text-xl font-extrabold text-[#141416] mb-1">MEMBER ACCESS</h3>
-      <p class="text-xs text-zinc-500 mb-6">Sign in to sync your unlocked prompts and VIP Pass across devices.</p>
+      <h3 class="font-display text-xl font-bold text-[#141416] mb-1">MEMBER ACCESS</h3>
+      <p class="text-xs text-zinc-500 mb-6">Sign in to receive 100 Free Credits, save your library, and sync VIP status.</p>
 
       <button onclick="handleGoogleLogin()" class="w-full py-3 px-4 rounded-xl bg-[#F6F5F1] hover:bg-[#ECEAE2] border border-[#E2DFD7] text-[#141416] font-bold text-sm flex items-center justify-center gap-2.5 transition mb-4">
         <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-5 h-5" alt="Google">
@@ -415,22 +560,21 @@
     </div>
   </div>
 
-  <!-- 2. VIP ALL-ACCESS MODAL ($4.99/mo) -->
   <div id="vipModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white border border-[#E2DFD7] rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
       <button onclick="closeModal('vipModal')" class="absolute top-5 right-5 text-zinc-400 hover:text-[#141416] text-lg">✕</button>
-      <span class="px-3 py-1 rounded-full bg-orange-100 text-[#E6482E] text-xs font-extrabold uppercase tracking-wider">Studio All-Access</span>
-      <h3 class="font-display text-2xl font-extrabold text-[#141416] mt-3 mb-1">VIP ALL-ACCESS PASS</h3>
+      <span class="px-3 py-1 rounded-full bg-orange-100 text-[#E6482E] text-xs font-bold uppercase tracking-wider">Studio All-Access</span>
+      <h3 class="font-display text-2xl font-bold text-[#141416] mt-3 mb-1">VIP ALL-ACCESS PASS</h3>
       <p class="text-xs text-zinc-500 mb-5">Unlock every single Pro AI Prompt & Sound-Design preset in the studio.</p>
 
       <div class="p-4 rounded-2xl bg-[#F6F5F1] border border-[#E2DFD7] mb-5">
         <div class="flex items-baseline gap-1 mb-3">
-          <span class="font-display text-3xl font-extrabold text-[#141416]">$4.99</span>
+          <span class="font-display text-3xl font-bold text-[#141416]">$4.99</span>
           <span class="text-xs text-zinc-500 font-medium">/ month (Cancel anytime)</span>
         </div>
         <ul class="space-y-2 text-xs text-zinc-700 font-medium">
           <li>✅ Instant access to ALL locked Pro Prompts + Audio SFX prompts</li>
-          <li>✅ Daily new Veo 3, Sora, Kling, Midjourney & Gaming prompts</li>
+          <li>✅ Daily new Image-to-Video, Video-to-Video & Image prompts</li>
           <li>✅ Pay via PayPal, Google Pay, Apple Pay, or Card</li>
         </ul>
       </div>
@@ -438,18 +582,14 @@
       <button onclick="buyVIP()" class="w-full py-3.5 rounded-2xl bg-[#E6482E] hover:bg-[#cf3b23] text-white font-bold text-sm shadow-lg transition">
         Proceed to Checkout ($4.99/mo) →
       </button>
-      <p class="text-[11px] text-zinc-500 text-center mt-3">
-        Use the same email address at Gumroad checkout so your account unlocks smoothly.
-      </p>
     </div>
   </div>
 
-  <!-- 3. SINGLE PROMPT UNLOCK MODAL ($1.49) -->
   <div id="singleModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white border border-[#E2DFD7] rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
       <button onclick="closeModal('singleModal')" class="absolute top-5 right-5 text-zinc-400 hover:text-[#141416] text-lg">✕</button>
-      <span class="px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-extrabold uppercase">One-Time Unlock</span>
-      <h3 id="singleModalTitle" class="font-display text-xl font-extrabold text-[#141416] mt-3 mb-2">Unlock Pro Prompt</h3>
+      <span class="px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-bold uppercase">One-Time Unlock</span>
+      <h3 id="singleModalTitle" class="font-display text-xl font-bold text-[#141416] mt-3 mb-2">Unlock Pro Prompt</h3>
       <p class="text-xs text-zinc-500 mb-5">Get permanent access to this full prompt (Visual + Sound Design), or upgrade to VIP for all prompts.</p>
 
       <div class="space-y-3">
@@ -463,34 +603,33 @@
     </div>
   </div>
 
-  <!-- 4. ADMIN STUDIO MODAL -->
+  <!-- 4. ADMIN STUDIO MODAL (WITH 4 WORKFLOW CATEGORIES + TOKEN TOP-UP) -->
   <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white border border-[#E2DFD7] rounded-3xl max-w-lg w-full p-6 sm:p-8 relative my-8 shadow-2xl">
       <button onclick="closeModal('adminModal')" class="absolute top-5 right-5 text-zinc-400 hover:text-[#141416] text-lg">✕</button>
-      <h3 class="font-display text-lg font-extrabold text-[#141416] mb-1">👑 ADMIN STUDIO & AI PUBLISHER</h3>
-      <p class="text-xs text-zinc-500 mb-4">Publish daily Before & After prompts with full descriptions or manage VIP users.</p>
+      <h3 class="font-display text-lg font-bold text-[#141416] mb-1">👑 ADMIN STUDIO & AI PUBLISHER</h3>
+      <p class="text-xs text-zinc-500 mb-4">Publish workflow prompts (Image/Video ↔ Image/Video) or manage VIP & tokens.</p>
 
       <div class="grid grid-cols-3 gap-1.5 mb-5 bg-[#F6F5F1] p-1 rounded-xl border border-[#E2DFD7]">
         <button onclick="switchAdminTab('ai')" id="tabAiBtn" class="py-2 rounded-lg bg-[#141416] text-white font-bold text-[11px] transition">🤖 AI Auto-Drop</button>
         <button onclick="switchAdminTab('publish')" id="tabPublishBtn" class="py-2 rounded-lg text-zinc-600 font-bold text-[11px] transition">➕ Manual Add</button>
-        <button onclick="switchAdminTab('users')" id="tabUsersBtn" class="py-2 rounded-lg text-zinc-600 font-bold text-[11px] transition">⚡ VIP Control</button>
+        <button onclick="switchAdminTab('users')" id="tabUsersBtn" class="py-2 rounded-lg text-zinc-600 font-bold text-[11px] transition">⚡ VIP & Credits</button>
       </div>
 
-      <!-- TAB 1: AI DAILY PROMPT GENERATOR -->
       <div id="adminAiPanel" class="space-y-3">
         <div class="p-3.5 rounded-2xl bg-orange-50 border border-orange-200">
           <p class="text-xs font-bold text-[#E6482E] mb-1">✨ Daily Audio-Visual AI Content Agent</p>
-          <p class="text-[11px] text-zinc-700">Generates a full Before & After Prompt page with Sound FX and detailed instructions!</p>
+          <p class="text-[11px] text-zinc-700">Generates a full Before & After Prompt page across your 4 workflow categories with Sound FX!</p>
         </div>
 
         <div>
           <label class="text-[11px] font-bold text-zinc-600 block mb-1">Select Daily Theme</label>
           <select id="aiThemeSelect" class="w-full px-3 py-2.5 rounded-xl bg-[#F6F5F1] border border-[#E2DFD7] text-xs font-semibold text-[#141416]">
-            <option value="cyberpunk">🎬 Cyberpunk Neon Supercar Video (Before/After + Sound FX)</option>
-            <option value="anime">🔥 Anime God-Mode 4K Edit (Before/After Photo)</option>
-            <option value="gaming">🎮 Free Fire / FPS Sniper Montage (Before/After Photo)</option>
-            <option value="phonk">🏎️ Dark Phonk Drift Edit Video (Before/After + Sound FX)</option>
-            <option value="portrait">📸 Ultra-Realistic Cinematic Portrait (Free Sample)</option>
+            <option value="img2vid">🎬 Image to Video — Cyberpunk Neon Drift + Turbo SFX</option>
+            <option value="img2img">🖼️ Image to Image — Anime God-Mode 4K Edit</option>
+            <option value="vid2vid">🎞️ Video to Video — Dark Phonk Supercar + V12 SFX</option>
+            <option value="vid2img">📸 Video to Image — Free Fire / FPS 4K Thumbnail</option>
+            <option value="portrait">🎁 Free Sample — Studio Rim Portrait (Image to Image)</option>
           </select>
         </div>
 
@@ -499,7 +638,6 @@
         </button>
       </div>
 
-      <!-- TAB 2: MANUAL PUBLISH -->
       <form id="adminPublishForm" onsubmit="adminPublishPrompt(event)" class="hidden space-y-3">
         <div>
           <label class="text-[11px] font-bold text-zinc-600 block mb-1">Prompt Title *</label>
@@ -508,11 +646,12 @@
 
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="text-[11px] font-bold text-zinc-600 block mb-1">Category *</label>
+            <label class="text-[11px] font-bold text-zinc-600 block mb-1">Workflow Category *</label>
             <select id="newCategory" class="w-full px-3 py-2.5 rounded-xl bg-[#F6F5F1] border border-[#E2DFD7] text-xs text-[#141416]">
-              <option value="AI Video">🎬 AI Video</option>
-              <option value="Gaming & 4K">🎮 Gaming & 4K</option>
-              <option value="Image & Art">🎨 Image & Art</option>
+              <option value="Image to Image">🖼️ Image to Image</option>
+              <option value="Image to Video">🎬 Image to Video</option>
+              <option value="Video to Video">🎞️ Video to Video</option>
+              <option value="Video to Image">📸 Video to Image</option>
             </select>
           </div>
           <div>
@@ -539,7 +678,7 @@
         </div>
 
         <div>
-          <label class="text-[11px] font-bold text-zinc-600 block mb-1">BEFORE Image URL / Filename *</label>
+          <label class="text-[11px] font-bold text-zinc-600 block mb-1">BEFORE Media URL / Filename *</label>
           <input type="text" id="newBeforeUrl" required placeholder="e.g. before-car.jpg or https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F5F1] border border-[#E2DFD7] text-xs text-[#141416]" />
         </div>
 
@@ -555,7 +694,7 @@
 
         <div>
           <label class="text-[11px] font-bold text-zinc-600 block mb-1">Full Description & Step-by-Step Guide *</label>
-          <textarea id="newDescription" required rows="3" placeholder="Explain how to use this prompt in ChatGPT, Gemini, or Kling AI..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F5F1] border border-[#E2DFD7] text-xs text-[#141416]"></textarea>
+          <textarea id="newDescription" required rows="3" placeholder="Explain how to use this prompt..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F5F1] border border-[#E2DFD7] text-xs text-[#141416]"></textarea>
         </div>
 
         <button type="submit" class="w-full py-3 rounded-xl bg-[#141416] hover:bg-[#E6482E] text-white font-bold text-xs shadow-md transition">
@@ -563,7 +702,6 @@
         </button>
       </form>
 
-      <!-- TAB 3: MANAGE USERS -->
       <div id="adminUsersPanel" class="hidden space-y-3">
         <div>
           <label class="text-xs font-bold text-zinc-600 block mb-1">Customer Email</label>
@@ -576,6 +714,16 @@
           <button onclick="adminSetVIP(false)" class="py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold">
             ❌ Revoke VIP
           </button>
+        </div>
+
+        <div class="pt-3 border-t border-[#E2DFD7]">
+          <label class="text-xs font-bold text-zinc-600 block mb-1">Add Credits to Customer Account</label>
+          <div class="flex gap-2">
+            <input type="number" id="adminAddTokensInput" value="100" min="1" class="w-24 px-3 py-2 rounded-xl bg-[#F6F5F1] border border-[#E2DFD7] text-xs font-bold text-[#141416]" />
+            <button onclick="adminAddTokens()" class="flex-grow py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">
+              🪙 Credit Credits
+            </button>
+          </div>
         </div>
 
         <div class="pt-3 border-t border-[#E2DFD7]">
@@ -596,11 +744,11 @@
   <!-- TOAST NOTIFICATION -->
   <div id="toast" class="hidden fixed bottom-20 right-5 z-50 px-4 py-3 rounded-xl bg-[#141416] text-white text-xs font-bold shadow-2xl"></div>
 
-  <!-- ==================== FIREBASE & MULTILINGUAL VOICE AGENT LOGIC ==================== -->
+  <!-- ==================== FIREBASE & FULL STUDIO LOGIC ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc, updateDoc, arrayUnion, collection, query, where, getDocs, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc, updateDoc, arrayUnion, collection, query, where, getDocs, orderBy, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDH7F2zGkz9MAM0rCHho85yg7Xgt91GbsU",
@@ -615,13 +763,97 @@
     const GUMROAD_VIP_URL = "https://kingmaker330.gumroad.com/l/zptmlf";
     const GUMROAD_SINGLE_URL = "https://kingmaker330.gumroad.com/l/zdeay";
     const ADMIN_EMAIL = "g.k.r.000.king@gmail.com";
+    const WELCOME_FREE_TOKENS = 100;
+
+    // ==================== MASTERMIND AI AGENT (GEMINI API INTEGRATION) ====================
+    const MASTERMIND_API_KEY = ""; // Kept out of source for GitHub Secret Scanning safety
+    const MASTERMIND_SYSTEM_INSTRUCTION = `You are KING MASTERMIND AI, the chief creative director and prompt engineering specialist for KING XXX EDITZ (a cinema, visual editing, and AI prompt studio).
+
+Your sole expertise is:
+1. Crafting ultra-detailed, battle-tested AI prompts for Image-to-Image, Image-to-Video, Video-to-Video, and Video-to-Image workflows.
+2. Optimizing prompts for modern image and video generators (such as Gemini / Imagen / Veo, ChatGPT / GPT-4o / Sora, Kling AI, Runway, and Midjourney).
+3. Designing synchronized Sound FX (SFX) and audio-visual cues whenever a video or motion edit is requested.
+4. Reverse-engineering and reconstructing clear, reusable prompts when a user provides an edited photo, video frame, or visual description.
+5. Giving crisp, practical editing and color/lighting guidance without fluff.
+
+Rules you must always follow:
+- Stay strictly focused on AI prompts, visual editing, video workflows, composition, lighting, camera movement, and sound FX. If asked unrelated topics, politely steer back to editing and prompts.
+- When generating a prompt, structure it clearly so the user can immediately copy the visual prompt (and | SOUND FX: details when applicable) plus a short workflow tip.
+- Match the user's language naturally (English, Sinhala, Tamil, Hindi, Spanish, Arabic, or Japanese) while keeping technical AI prompt keywords crisp and effective.`;
+
+    async function callMastermindGemini(userPromptText, imageFile = null) {
+      const activeKey = (window.__SESSION_MASTERMIND_KEY || MASTERMIND_API_KEY || "").trim();
+      if (!activeKey) {
+        throw new Error("Using built-in Mastermind prompt engine");
+      }
+      const modelsToTry = ["gemini-2.5-flash", "gemini-2.0-flash"];
+      const parts = [{ text: userPromptText }];
+
+      if (imageFile && imageFile.type && imageFile.type.startsWith("image/")) {
+        const base64Data = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const res = String(reader.result || "");
+            const idx = res.indexOf(",");
+            resolve(idx >= 0 ? res.slice(idx + 1) : res);
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(imageFile);
+        });
+        parts.push({
+          inlineData: {
+            mimeType: imageFile.type,
+            data: base64Data
+          }
+        });
+      }
+
+      const payload = {
+        systemInstruction: {
+          parts: [{ text: MASTERMIND_SYSTEM_INSTRUCTION }]
+        },
+        contents: [{ role: "user", parts }]
+      };
+
+      let lastErr = null;
+      for (const modelName of modelsToTry) {
+        try {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(MASTERMIND_API_KEY)}`;
+          const resp = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await resp.json();
+          if (!resp.ok) {
+            lastErr = new Error(data?.error?.message || `HTTP ${resp.status}`);
+            continue;
+          }
+          const candidateText =
+            data?.candidates?.[0]?.content?.parts
+              ?.map(p => p.text || "")
+              .join("\n")
+              .trim() || "";
+          if (candidateText) return candidateText;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error("No response from Gemini API");
+    }
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
     const googleProvider = new GoogleAuthProvider();
 
-    // ==================== 7-LANGUAGE TRANSLATIONS & BCP-47 VOICE LOCALES ====================
+    window.applySessionMastermindKey = () => {
+      const val = document.getElementById("sessionMastermindKeyInput").value.trim();
+      window.__SESSION_MASTERMIND_KEY = val;
+      showToast(val ? "🧠 Session Mastermind AI Key applied for this browser tab!" : "Cleared session key; using built-in Mastermind engine.");
+    };
+
+    // ==================== 7-LANGUAGE & VOICE AGENT ====================
     let currentLang = "en";
     let voiceAutoSpeak = true;
     let activeRecognition = null;
@@ -638,165 +870,151 @@
 
     const I18N = {
       en: {
-        navVip: "VIP Pass • $4.99/mo",
+        navVip: "VIP • $4.99/mo",
         navSignIn: "Sign In",
         navLogout: "Logout",
-        heroBadge: "Daily Curated Veo 3, Sora, Kling & Midjourney Prompts",
-        heroTitle: "DIRECTOR-GRADE AI PROMPTS FOR MODERN EDITORS.",
-        heroSubtitle: "Skip the trial-and-error. Inspect real Before & After transformations, copy production-tested visual + Sound FX prompts, and launch straight into ChatGPT, Gemini, or Kling AI.",
-        heroCtaVip: "Unlock All Prompts — $4.99/mo →",
-        heroCtaBrowse: "Explore Prompt Archive",
-        catAll: "All Prompts",
-        catVideo: "🎬 AI Video + Sound",
-        catGaming: "🎮 Gaming & 4K",
-        catImage: "🎨 Image & Art",
-        catFree: "🎁 Free Samples",
+        heroBadge: "Image-to-Image • Image-to-Video • Video-to-Video • Video-to-Image",
+        heroTitle: "Pro AI Prompts, Reverse-Prompt Extractor & Edit Studio.",
+        heroSubtitle: "Inspect Before & After results, copy visual + Sound FX prompts, extract reverse prompts from edited photos or videos, and generate inside the studio with free welcome tokens.",
+        heroCtaVip: "Unlock VIP Pass — $4.99/mo →",
+        heroCtaBrowse: "✨ AI Edit Studio & Library",
+        catAll: "All",
+        catFree: "🎁 Free",
         aiBtn: "24/7 AI Voice Care",
         aiSub: "24/7 Multilingual Voice & Chat Care",
         listening: "🎙️ Listening... Speak in English",
-        aiWelcome: "👋 Hi! I'm the KING XXX EDITZ 24/7 Voice & Chat Agent. Tap the microphone button to speak or type your question in any language!",
-        aiVipReply: "With the VIP Pass at $4.99 per month, you instantly unlock every Pro photo and video prompt including Sound FX prompts plus daily new drops!",
-        aiPayReply: "All payments are securely processed via Gumroad. You can pay using PayPal, Google Pay, Apple Pay, or any Visa and Mastercard. Make sure to use your same login email.",
-        aiPromptReply: "Click on any prompt card to open its dedicated studio page with Before and After comparison, full guide, and direct ChatGPT and Gemini launch buttons.",
-        aiDefaultReply: "I am here 24/7 to help you! You can unlock individual prompts for $1.49 or get unlimited access to all prompts with VIP at $4.99 per month."
+        aiWelcome: "👋 Hi! I'm the KING XXX EDITZ 24/7 Voice & Chat Agent. Ask me about prompts, tokens, reverse-prompt extraction, or VIP Pass in any language!",
+        aiVipReply: "With the VIP Pass at $4.99 per month, you instantly unlock every Pro prompt across Image-to-Image, Image-to-Video, Video-to-Video, and Video-to-Image!",
+        aiTokenReply: "Every new registered account receives 100 Free Welcome Credits. Photo edits cost 10 credits, video edits cost 25 credits, and reverse-prompt extraction costs 5 credits.",
+        aiPayReply: "All payments are securely processed via Gumroad using PayPal, Google Pay, Apple Pay, or Card. Use your same login email.",
+        aiPromptReply: "Open any prompt card to see Before & After results, copy the visual + Sound FX prompt, or send it straight into the AI Edit Studio.",
+        aiDefaultReply: "I am here 24/7 to help you! Tap the microphone button to speak in your language or ask about VIP Pass and Tokens."
       },
       si: {
         navVip: "VIP • $4.99/මසකට",
         navSignIn: "ඇතුළු වන්න",
         navLogout: "ඉවත් වන්න",
-        heroBadge: "දිනපතා අලුත් වන Veo 3, Sora, Kling සහ Midjourney Prompts",
-        heroTitle: "වෘත්තීය වීඩියෝ සංස්කාරකවරුන් සඳහා AI PROMPTS.",
-        heroSubtitle: "ඕනෑම Prompt Card එකක් Click කර Before & After ඡායාරූප, සම්පූර්ණ විස්තරය සහ කෙලින්ම ChatGPT හෝ Gemini වෙත යන ලින්ක්ස් ලබාගන්න.",
-        heroCtaVip: "සියලුම Prompts ලබාගන්න — $4.99/mo →",
-        heroCtaBrowse: "Prompts බලන්න",
+        heroBadge: "Image-to-Image • Image-to-Video • Video-to-Video • Video-to-Image",
+        heroTitle: "AI Prompts, Reverse-Prompt Extractor සහ Edit Studio.",
+        heroSubtitle: "Before & After ඡායාරූප බලන්න, Edit කරපු Photo/Video වල Prompt එක හොයාගන්න, Free Tokens වලින් Edit කර My Library එකේ Save කරගන්න.",
+        heroCtaVip: "VIP Pass ලබාගන්න — $4.99/mo →",
+        heroCtaBrowse: "✨ AI Edit Studio & Library",
         catAll: "සියල්ල",
-        catVideo: "🎬 AI වීඩියෝ + Sound",
-        catGaming: "🎮 Gaming & 4K",
-        catImage: "🎨 ඡායාරූප",
         catFree: "🎁 නොමිලේ",
         aiBtn: "24/7 AI Voice සහාය",
         aiSub: "පැය 24 පුරා සිංහල Voice AI සහායක",
         listening: "🎙️ සවන් දෙමින්... සිංහලෙන් කතා කරන්න",
-        aiWelcome: "👋 ආයුබෝවන්! මම KING XXX EDITZ 24/7 Voice AI සහායකයා. මයික්‍රෆෝන් බොත්තම ඔබලා සිංහලෙන් කතා කරන්න, මම සිංහලෙන්ම ඔබට පිළිතුරු දෙන්නම්!",
-        aiVipReply: "VIP Pass එක මසකට ඩොලර් 4.99කට ලබාගත් විට වෙබ් අඩවියේ ඇති සියලුම Pro Photo සහ Video + Sound Prompts සියල්ලම ඔබට විවෘත වේ.",
-        aiPayReply: "ගෙවීම් සියල්ල Gumroad හරහා ආරක්ෂිතව සිදුවේ. ඔබට Visa, Mastercard, PayPal හෝ Google Pay මගින් ගෙවිය හැක. ඔබ වෙබ් අඩවියට Log වූ Email එකම භාවිතා කරන්න.",
-        aiPromptReply: "ඕනෑම Card එකක් Click කළ විට Before සහ After ඡායාරූප, සම්පූර්ණ විස්තරය සහ ChatGPT හෝ Gemini වෙත කෙලින්ම යන බොත්තම් පෙනෙනවා.",
-        aiDefaultReply: "මම පැය 24 පුරාම ඔබට උදව් කිරීමට සූදානම්. තනි Prompt එකක් ඩොලර් 1.49කට හෝ සියල්ලම ඩොලර් 4.99 VIP Pass එකෙන් ලබාගත හැක."
+        aiWelcome: "👋 ආයුබෝවන්! මම KING XXX EDITZ 24/7 Voice AI සහායකයා. Prompts, Free Tokens, Reverse Prompt හෝ VIP ගැන සිංහලෙන් කතා කරන්න!",
+        aiVipReply: "VIP Pass එක මසකට ඩොලර් 4.99කට ලබාගත් විට සියලුම Pro Prompts සහ Sound FX Prompts ඔබට විවෘත වේ.",
+        aiTokenReply: "අලුතෙන් Register වෙන සෑම User කෙනෙකුටම නොමිලේ Tokens 15ක් ලැබෙනවා. Photo edit එකකට Tokens 3ක්, Video edit එකකට 8ක්, Reverse Prompt එකකට 5ක් අඩු වේ.",
+        aiPayReply: "ගෙවීම් Gumroad හරහා ආරක්ෂිතව සිදුවේ. Visa, Mastercard, PayPal හෝ Google Pay භාවිතා කළ හැක.",
+        aiPromptReply: "ඕනෑම Card එකක් Click කර Before & After ඡායාරූප, සම්පූර්ණ විස්තරය සහ AI Edit Studio බොත්තම භාවිතා කරන්න.",
+        aiDefaultReply: "මම පැය 24 පුරාම ඔබට උදව් කිරීමට සූදානම්. මයික්‍රෆෝනය ඔබලා සිංහලෙන් කතා කරන්න."
       },
       ta: {
         navVip: "VIP • $4.99/மாதம்",
         navSignIn: "உள்நுழைக",
         navLogout: "வெளியேறு",
-        heroBadge: "தினசரி புதுப்பிக்கப்படும் Veo 3, Sora & Kling Prompts",
-        heroTitle: "நவீன எடிட்டர்களுக்கான சிறந்த AI PROMPTS.",
-        heroSubtitle: "Before & After படங்கள், முழு விளக்கம் மற்றும் ChatGPT, Gemini நேரடி இணைப்புகளைப் பெற எந்த அட்டையையும் கிளிக் செய்யவும்.",
-        heroCtaVip: "அனைத்தையும் திறக்கவும் — $4.99/mo →",
-        heroCtaBrowse: "Prompts பார்க்க",
+        heroBadge: "Image-to-Image • Image-to-Video • Video-to-Video • Video-to-Image",
+        heroTitle: "AI Prompts, Reverse-Prompt & Edit Studio.",
+        heroSubtitle: "Before & After படங்களைப் பாருங்கள், திருத்தப்பட்ட Photo/Video-விலிருந்து Prompt பெறுங்கள், Tokens மூலம் உருவாக்கி Library-ல் சேமிக்கவும்.",
+        heroCtaVip: "VIP Pass பெறுக — $4.99/mo →",
+        heroCtaBrowse: "✨ AI Edit Studio & Library",
         catAll: "அனைத்தும்",
-        catVideo: "🎬 AI வீடியோ + Sound",
-        catGaming: "🎮 கேமிங் & 4K",
-        catImage: "🎨 புகைப்படம்",
         catFree: "🎁 இலவசம்",
         aiBtn: "24/7 AI குரல் உதவி",
         aiSub: "24/7 தமிழ் குரல் AI உதவியாளர்",
         listening: "🎙️ கேட்கிறது... தமிழில் பேசுங்கள்",
         aiWelcome: "👋 வணக்கம்! மைக்ரோஃபோன் பொத்தானை அழுத்தி தமிழில் பேசுங்கள், நான் தமிழிலேயே பதிலளிப்பேன்!",
-        aiVipReply: "VIP Pass மூலம் மாதம் 4.99 டாலருக்கு அனைத்து Pro வீடியோ மற்றும் புகைப்பட Prompts-களையும் உடனடியாகப் பெறலாம்.",
+        aiVipReply: "VIP Pass மூலம் மாதம் 4.99 டாலருக்கு அனைத்து Pro Prompts மற்றும் Sound FX Prompts கிடைக்கும்.",
+        aiTokenReply: "புதிய பயனர்களுக்கு 100 இலவச Credits வழங்கப்படும். Photo edit-க்கு 10 credits, Video edit-க்கு 25 credits ஆகும்.",
         aiPayReply: "Gumroad மூலம் PayPal, Google Pay அல்லது Card பயன்படுத்தி பாதுகாப்பாகப் பணம் செலுத்தலாம்.",
-        aiPromptReply: "எந்த அட்டையையும் கிளிக் செய்து Before & After படங்கள் மற்றும் ChatGPT, Gemini இணைப்புகளைப் பாருங்கள்.",
-        aiDefaultReply: "நான் 24/7 உதவத் தயாராக இருக்கிறேன். VIP Pass அல்லது தனி Prompt பற்றி கேளுங்கள்."
+        aiPromptReply: "எந்த அட்டையையும் கிளிக் செய்து Before & After படங்கள் மற்றும் AI Edit Studio-வைப் பயன்படுத்தவும்.",
+        aiDefaultReply: "நான் 24/7 உதவத் தயாராக இருக்கிறேன். தமிழில் பேசுங்கள் அல்லது கேளுங்கள்."
       },
       hi: {
         navVip: "VIP • $4.99/माह",
         navSignIn: "साइन इन",
         navLogout: "लॉगआउट",
-        heroBadge: "रोज़ाना अपडेट होने वाले Veo 3, Sora और Kling Prompts",
-        heroTitle: "आधुनिक एडिटर्स के लिए प्रो AI PROMPTS.",
-        heroSubtitle: "Before & After फोटो, पूरा विवरण और सीधे ChatGPT व Gemini में खोलने के लिए किसी भी कार्ड पर क्लिक करें।",
-        heroCtaVip: "सभी प्रॉम्पट्स अनलॉक करें — $4.99/mo →",
-        heroCtaBrowse: "प्रॉम्पट्स देखें",
+        heroBadge: "Image-to-Image • Image-to-Video • Video-to-Video • Video-to-Image",
+        heroTitle: "AI Prompts, Reverse-Prompt और Edit Studio.",
+        heroSubtitle: "Before & After देखें, एडिट किए गए Photo/Video से Prompt निकालें और फ्री Tokens से बनाकर My Library में सेव करें।",
+        heroCtaVip: "VIP Pass लें — $4.99/mo →",
+        heroCtaBrowse: "✨ AI Edit Studio & Library",
         catAll: "सभी",
-        catVideo: "🎬 AI वीडियो + Sound",
-        catGaming: "🎮 गेमिंग & 4K",
-        catImage: "🎨 इमेज और आर्ट",
-        catFree: "🎁 फ्री सैंपल",
+        catFree: "🎁 फ्री",
         aiBtn: "24/7 AI वॉइस सहायता",
         aiSub: "24/7 हिंदी वॉइस AI सहायक",
         listening: "🎙️ सुन रहा हूँ... हिंदी में बोलें",
         aiWelcome: "👋 नमस्ते! माइक बटन दबाएं और हिंदी में बोलें, मैं हिंदी में ही जवाब दूंगा!",
-        aiVipReply: "VIP Pass के साथ मात्र 4.99 डॉलर प्रति माह में आप सभी Pro फोटो और वीडियो प्रॉम्पट्स तुरंत अनलॉक कर सकते हैं।",
-        aiPayReply: "सभी भुगतान Gumroad के माध्यम से सुरक्षित हैं। आप Card, PayPal या Google Pay से भुगतान कर सकते हैं।",
-        aiPromptReply: "किसी भी कार्ड पर क्लिक करें और Before & After प्रिव्यू व सीधे ChatGPT और Gemini लिंक पाएं।",
-        aiDefaultReply: "मैं 24/7 आपकी मदद के लिए यहाँ हूँ। VIP Pass या सिंगल प्रॉम्पट के बारे में पूछें।"
+        aiVipReply: "VIP Pass के साथ मात्र 4.99 डॉलर प्रति माह में सभी Pro Prompts और Sound FX प्रॉम्पट्स अनलॉक करें।",
+        aiTokenReply: "नए रजिस्टर्ड यूज़र्स को 100 फ्री Credits मिलते हैं। Photo edit के लिए 10 credits और Video edit के लिए 25 credits लगते हैं।",
+        aiPayReply: "सभी भुगतान Gumroad के माध्यम से सुरक्षित हैं। Card, PayPal या Google Pay से भुगतान करें।",
+        aiPromptReply: "किसी भी कार्ड पर क्लिक करें और Before & After या AI Edit Studio का उपयोग करें।",
+        aiDefaultReply: "मैं 24/7 आपकी मदद के लिए यहाँ हूँ। हिंदी में बोलें या प्रश्न पूछें।"
       },
       es: {
         navVip: "VIP • $4.99/mes",
         navSignIn: "Iniciar sesión",
         navLogout: "Salir",
-        heroBadge: "Prompts diarios de Veo 3, Sora, Kling y Midjourney",
-        heroTitle: "PROMPTS DE IA DE NIVEL DIRECTOR PARA EDITORES.",
-        heroSubtitle: "Haz clic en cualquier tarjeta para ver el Antes y Después, la guía completa y abrir directamente en ChatGPT o Gemini.",
-        heroCtaVip: "Desbloquear Todo — $4.99/mes →",
-        heroCtaBrowse: "Explorar Archivo",
+        heroBadge: "Image-to-Image • Image-to-Video • Video-to-Video • Video-to-Image",
+        heroTitle: "Prompts IA, Extractor Inverso y Estudio de Edición.",
+        heroSubtitle: "Revisa el Antes y Después, extrae prompts de fotos o videos editados y guarda tus creaciones en tu biblioteca.",
+        heroCtaVip: "Obtener VIP — $4.99/mes →",
+        heroCtaBrowse: "✨ AI Edit Studio & Library",
         catAll: "Todos",
-        catVideo: "🎬 Video IA + Sonido",
-        catGaming: "🎮 Gaming 4K",
-        catImage: "🎨 Imagen y Arte",
         catFree: "🎁 Gratis",
         aiBtn: "Soporte Voz IA 24/7",
         aiSub: "Asistente de Voz Multilingüe 24/7",
         listening: "🎙️ Escuchando... Habla en español",
-        aiWelcome: "👋 ¡Hola! Presiona el botón del micrófono y háblame en español, ¡te responderé en tu mismo idioma!",
-        aiVipReply: "Con el Pase VIP por 4.99 dólares al mes, desbloqueas al instante todos los prompts Pro de fotos y videos con diseño de sonido.",
-        aiPayReply: "Los pagos se procesan de forma segura vía Gumroad con tarjeta, PayPal o Apple y Google Pay.",
-        aiPromptReply: "Haz clic en cualquier tarjeta para ver su página completa con Antes y Después y enlaces directos a ChatGPT y Gemini.",
-        aiDefaultReply: "Estoy disponible 24/7 para ayudarte. Puedes desbloquear prompts individuales por 1.49 dólares o todo con VIP."
+        aiWelcome: "👋 ¡Hola! Pulsa el micrófono y háblame en español, ¡te responderé en tu mismo idioma!",
+        aiVipReply: "Con el Pase VIP por $4.99/mes desbloqueas todos los prompts Pro y de sonido al instante.",
+        aiTokenReply: "Cada cuenta nueva recibe 100 Créditos gratis. Editar foto cuesta 10 créditos, editar video 25 créditos y extraer prompt 2 tokens.",
+        aiPayReply: "Los pagos se procesan de forma segura vía Gumroad con tarjeta, PayPal o Apple/Google Pay.",
+        aiPromptReply: "Haz clic en cualquier tarjeta para ver el Antes y Después o abrir el Estudio de Edición.",
+        aiDefaultReply: "¡Estoy disponible 24/7 para ayudarte! Habla en español o consulta sobre VIP y Tokens."
       },
       ar: {
         navVip: "VIP • $4.99/شهرياً",
         navSignIn: "تسجيل الدخول",
         navLogout: "خروج",
-        heroBadge: "تحديث يومي لأفضل أوامر Veo 3 و Sora و Kling",
-        heroTitle: "أوامر ذكاء اصطناعي احترافية لصناع المحتوى.",
-        heroSubtitle: "اضغط على أي بطاقة لمشاهدة صور قبل وبعد، والشرح الكامل، والانتقال مباشرة إلى ChatGPT أو Gemini.",
-        heroCtaVip: "افتح جميع الأوامر — $4.99/شهرياً →",
-        heroCtaBrowse: "تصفح المكتبة",
+        heroBadge: "Image-to-Image • Image-to-Video • Video-to-Video • Video-to-Image",
+        heroTitle: "أوامر AI، استخراج البرومبت واستوديو التعديل.",
+        heroSubtitle: "شاهد قبل وبعد، استخرج البرومبت من الصور أو الفيديوهات المعدلة، واحفظ أعمالك في مكتبتك الخاصة.",
+        heroCtaVip: "احصل على VIP — $4.99/شهرياً →",
+        heroCtaBrowse: "✨ AI Edit Studio & Library",
         catAll: "الكل",
-        catVideo: "🎬 فيديو AI + صوت",
-        catGaming: "🎮 ألعاب 4K",
-        catImage: "🎨 صور وفن",
         catFree: "🎁 مجاني",
         aiBtn: "دعم صوتي AI 24/7",
         aiSub: "مساعد صوتي ذكي على مدار الساعة",
         listening: "🎙️ جاري الاستماع... تحدث بالعربية",
         aiWelcome: "👋 مرحباً! اضغط على زر الميكروفون وتحدث بالعربية، وسأجيبك بنفس لغتك فوراً!",
-        aiVipReply: "مع باقة VIP مقابل 4.99 دولار شهرياً، يمكنك فتح جميع أوامر الصور والفيديو والصوت الاحترافية فوراً.",
-        aiPayReply: "تتم جميع المدفوعات بأمان عبر Gumroad باستخدام البطاقة البنكية أو PayPal أو Apple و Google Pay.",
-        aiPromptReply: "اضغط على أي بطاقة لفتح صفحتها الكاملة مع مقارنة قبل وبعد وروابط ChatGPT و Gemini.",
-        aiDefaultReply: "أنا هنا لمساعدتك على مدار الساعة. يمكنك شراء أمر واحد أو فتح الكل مع باقة VIP."
+        aiVipReply: "مع باقة VIP بـ $4.99 شهرياً تفتح جميع أوامر الصور والفيديو والصوت الاحترافية فوراً.",
+        aiTokenReply: "يحصل كل مستخدم جديد على 100 رصيد مجاناً. تعديل الصورة 10 أرصدة، الفيديو 25 رصيداً، واستخراج البرومبت 5 أرصدة.",
+        aiPayReply: "تتم المدفوعات بأمان عبر Gumroad ببطاقة البنك أو PayPal أو Apple/Google Pay.",
+        aiPromptReply: "اضغط على أي بطاقة لمشاهدة قبل وبعد أو فتح استوديو التعديل.",
+        aiDefaultReply: "أنا هنا لمساعدتك على مدار الساعة! تحدث بالعربية أو اسأل عن VIP والتوكن."
       },
       ja: {
         navVip: "VIP • $4.99/月",
         navSignIn: "ログイン",
         navLogout: "ログアウト",
-        heroBadge: "毎日更新 Veo 3, Sora, Kling & Midjourney プロンプト",
-        heroTitle: "クリエイターのためのプロ仕様AIプロンプト。",
-        heroSubtitle: "カードをクリックしてビフォー・アフター画像、詳細ガイドを確認し、ChatGPTやGeminiを直接起動できます。",
-        heroCtaVip: "全プロンプトを解除 — $4.99/月 →",
-        heroCtaBrowse: "アーカイブを見る",
+        heroBadge: "Image-to-Image • Image-to-Video • Video-to-Video • Video-to-Image",
+        heroTitle: "AIプロンプト・逆引きプロンプト＆編集スタジオ。",
+        heroSubtitle: "ビフォー・アフターの確認、編集済み写真・動画からのプロンプト抽出、無料トークンでの制作とライブラリ保存に対応。",
+        heroCtaVip: "VIPパスを取得 — $4.99/月 →",
+        heroCtaBrowse: "✨ AI Edit Studio & Library",
         catAll: "すべて",
-        catVideo: "🎬 AI動画 + 音声",
-        catGaming: "🎮 ゲーム & 4K",
-        catImage: "🎨 画像・アート",
-        catFree: "🎁 無料サンプル",
+        catFree: "🎁 無料",
         aiBtn: "24時間 AI音声サポート",
         aiSub: "24時間多言語AI音声アシスタント",
         listening: "🎙️ 聞いています... 日本語でお話しください",
         aiWelcome: "👋 こんにちは！マイクボタンを押して日本語でお話しください。同じ言語で音声でお答えします！",
-        aiVipReply: "月額4.99ドルのVIPパスに登録すると、すべてのPro動画・サウンド・画像プロンプトが使い放題になります。",
-        aiPayReply: "お支払いはGumroadを通じて安全に処理されます。クレジットカード、PayPal、GoogleやApple Payに対応しています。",
-        aiPromptReply: "カードをクリックして専用ページを開き、ビフォー・アフターやChatGPT・Geminiリンクをご利用ください。",
-        aiDefaultReply: "24時間いつでもサポートいたします。単品購入またはVIPパスについてお気軽にお尋ねください。"
+        aiVipReply: "月額$4.99のVIPパスで、すべてのProプロンプトとサウンドFXプロンプトが使い放題になります。",
+        aiTokenReply: "新規登録で100無料クレジットが付与されます。画像編集は10クレジット、動画編集は25クレジット、逆引きは5クレジットです。",
+        aiPayReply: "お支払いはGumroadを通じて安全に処理されます（クレジットカード、PayPal、Google/Apple Pay対応）。",
+        aiPromptReply: "カードをクリックしてビフォー・アフターを確認するか、編集スタジオを開いてください。",
+        aiDefaultReply: "24時間いつでもサポートいたします！日本語でお話しください。"
       }
     };
 
@@ -806,8 +1024,8 @@
       if (/[\u0900-\u097F]/.test(text)) return "hi";
       if (/[\u0600-\u06FF]/.test(text)) return "ar";
       if (/[\u3040-\u30FF\u4E00-\u9FAF]/.test(text)) return "ja";
-      if (/\b(hola|precio|pagar|como|ayuda|gracias|suscripcion|quiero)\b/i.test(text)) return "es";
-      if (/\b(kohomada|salli|ganne|mokakda|aiye|machan|video|eka|denna|ona|hari|kiyanna)\b/i.test(text)) return "si";
+      if (/\b(hola|precio|pagar|como|ayuda|gracias|suscripcion|quiero|token)\b/i.test(text)) return "es";
+      if (/\b(kohomada|salli|ganne|mokakda|aiye|machan|video|eka|denna|ona|token)\b/i.test(text)) return "si";
       return currentLang;
     }
 
@@ -817,22 +1035,14 @@
         window.speechSynthesis.cancel();
         const cleanText = text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").trim();
         const utterance = new SpeechSynthesisUtterance(cleanText);
-        const targetLocale = LANG_LOCALES[langCode] || "en-US";
-        utterance.lang = targetLocale;
-        utterance.rate = 1.0;
-        utterance.pitch = 1.0;
-
+        utterance.lang = LANG_LOCALES[langCode] || "en-US";
         const voices = window.speechSynthesis.getVoices();
         const matchedVoice =
-          voices.find(v => v.lang.toLowerCase() === targetLocale.toLowerCase()) ||
+          voices.find(v => v.lang.toLowerCase() === utterance.lang.toLowerCase()) ||
           voices.find(v => v.lang.toLowerCase().startsWith(langCode.toLowerCase()));
-        if (matchedVoice) {
-          utterance.voice = matchedVoice;
-        }
+        if (matchedVoice) utterance.voice = matchedVoice;
         window.speechSynthesis.speak(utterance);
-      } catch (err) {
-        console.log("Speech synthesis info:", err);
-      }
+      } catch (err) {}
     }
 
     window.toggleVoiceAutoSpeak = () => {
@@ -855,20 +1065,17 @@
     window.startVoiceConversation = () => {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
-        showToast("⚠️ Voice mic requires Chrome/Edge/Safari browser. You can still type below!");
+        showToast("⚠️ Voice mic requires Chrome/Edge/Safari. You can still type below!");
         return;
       }
-
       if (activeRecognition) {
         stopVoiceRecognition();
         return;
       }
-
       const recognition = new SpeechRecognition();
       activeRecognition = recognition;
       recognition.lang = LANG_LOCALES[currentLang] || "en-US";
       recognition.interimResults = false;
-      recognition.maxAlternatives = 1;
 
       const micBtn = document.getElementById("voiceMicBtn");
       const bar = document.getElementById("voiceListeningBar");
@@ -894,19 +1101,8 @@
         }, 300);
       };
 
-      recognition.onerror = (event) => {
-        stopVoiceRecognition();
-        if (event.error === "not-allowed") {
-          showToast("⚠️ Please allow Microphone permission in your browser.");
-        } else {
-          showToast("⚠️ Couldn't hear clearly. Tap 🎤 and speak again.");
-        }
-      };
-
-      recognition.onend = () => {
-        stopVoiceRecognition();
-      };
-
+      recognition.onerror = () => stopVoiceRecognition();
+      recognition.onend = () => stopVoiceRecognition();
       recognition.start();
     };
 
@@ -952,8 +1148,11 @@
       const dict = I18N[lang] || I18N.en;
       const q = userText.toLowerCase();
 
-      if (q.includes("vip") || q.includes("4.99") || q.includes("price") || q.includes("cost") || q.includes("ganne") || q.includes("මිල") || q.includes("விலை") || q.includes("कीमत") || q.includes("precio") || q.includes("سعر") || q.includes("料金")) {
+      if (q.includes("vip") || q.includes("4.99") || q.includes("price") || q.includes("ganne") || q.includes("මිල") || q.includes("விலை") || q.includes("कीमत") || q.includes("precio") || q.includes("سعر") || q.includes("料金")) {
         return dict.aiVipReply;
+      }
+      if (q.includes("token") || q.includes("credit") || q.includes("free") || q.includes("ටෝකන්") || q.includes("டோக்கன்") || q.includes("टोकन")) {
+        return dict.aiTokenReply;
       }
       if (q.includes("pay") || q.includes("card") || q.includes("paypal") || q.includes("gumroad") || q.includes("salli") || q.includes("ගෙව") || q.includes("பணம்") || q.includes("भुगतान") || q.includes("pagar") || q.includes("دفع") || q.includes("支払")) {
         return dict.aiPayReply;
@@ -1027,70 +1226,70 @@
       }, 300);
     };
 
-    // ==================== DAILY AI CONTENT BANK ====================
+    // ==================== DAILY AI CONTENT BANK (4 WORKFLOW CATEGORIES) ====================
     const AI_DAILY_BANK = {
-      cyberpunk: [
+      img2vid: [
         {
           title: "Tokyo Midnight Neon Drift — 8K + Turbo SFX",
-          category: "AI Video",
+          category: "Image to Video",
           tool: "Veo 3 / Kling 1.6 Pro / ChatGPT",
           isFree: false,
           mediaType: "video",
           beforeUrl: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80",
           mediaUrl: "https://assets.mixkit.co/videos/preview/mixkit-sports-car-drifting-on-a-wet-track-at-night-42911-large.mp4",
-          description: "Transform any standard daytime or static sports car photo into a high-octane 8K Tokyo midnight neon drift sequence.\n\n1. Upload your base car image (Before photo) into Kling AI, Veo 3, or Sora Image-to-Video.\n2. Copy the Master Prompt below and paste it into the prompt box.\n3. Enable Sound Generation (in Veo 3) or pair the output with turbo blow-off and wet tire screech SFX for viral TikTok/Reels edits.",
+          description: "Image to Video workflow: Animate a still car photo into a wet-asphalt midnight drift sequence with twin-turbo engine and synth SFX.",
           fullPrompt: "Hyper-realistic modified Nissan GT-R R35 drifting around a neon-lit Shibuya intersection at 3AM, pink and electric cyan reflections on wet asphalt, glowing brake discs, 120fps slow-motion FPV drone tracking shot, shot on ARRI Alexa 65, 8k --ar 16:9 | SOUND FX: High-revving twin-turbo V6 engine roar, sharp tire screech on wet tarmac, blow-off valve flutter, deep cyberpunk synthwave bassline"
         }
       ],
-      anime: [
+      img2img: [
         {
-          title: "Demon Slayer Crimson Lightning Impact Frame",
-          category: "Gaming & 4K",
-          tool: "ChatGPT (DALL·E 3) / Gemini / Midjourney",
+          title: "Anime God-Tier Impact Frame FX",
+          category: "Image to Image",
+          tool: "ChatGPT / Gemini / Midjourney",
           isFree: false,
           mediaType: "image",
           beforeUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
           mediaUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
-          description: "Convert a basic character sketch or action pose into an explosive Ufotable-style anime impact frame.\n\n1. Open ChatGPT or Google Gemini using the direct buttons below.\n2. Attach your reference image (optional) and paste the Master Prompt.\n3. Use the generated 8K frame as a keyframe flash in CapCut or After Effects AMV edits.",
+          description: "Image to Image workflow: Transform a base reference frame into an explosive crimson & gold anime impact frame.",
           fullPrompt: "High-contrast black-and-white anime impact frame exploding into crimson and gold lightning arcs, Ufotable studio animation style, dramatic extreme foreshortening, floating shattered rocks, razor-sharp ink lines, 8k wallpaper --ar 9:16 --stylize 800"
         }
       ],
-      gaming: [
-        {
-          title: "Free Fire / FPS Cyber Sniper 4K Thumbnail",
-          category: "Gaming & 4K",
-          tool: "Gemini Imagen 3 / ChatGPT / Midjourney",
-          isFree: false,
-          mediaType: "image",
-          beforeUrl: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=80",
-          mediaUrl: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80",
-          description: "Turn a standard in-game screenshot into an ultra-sharp 3D Unreal Engine 5 gaming thumbnail.\n\n1. Copy the Master Prompt below.\n2. Click 'Open in Gemini' or 'Open in ChatGPT' below.\n3. Upload your raw game screenshot and paste the prompt to upgrade lighting, armor textures, and neon rim highlights.",
-          fullPrompt: "Futuristic cyber-samurai sniper crouched on a neon skyscraper edge at dusk, glowing violet visor, gold-and-carbon sniper rifle with energy scope, flying embers, dramatic rim light, Unreal Engine 5 8k render --ar 16:9"
-        }
-      ],
-      phonk: [
+      vid2vid: [
         {
           title: "Dark Phonk Matte Supercar + V12 Exhaust SFX",
-          category: "AI Video",
+          category: "Video to Video",
           tool: "Veo 3 / Kling AI / Sora",
           isFree: false,
           mediaType: "video",
           beforeUrl: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=800&q=80",
           mediaUrl: "https://assets.mixkit.co/videos/preview/mixkit-black-luxury-car-driving-through-fog-at-night-42908-large.mp4",
-          description: "Turn a normal parked supercar photo into a dark, moody Phonk edit intro with crimson warehouse fog and V12 exhaust sound.\n\n1. Use the Before image as your starting frame in Kling AI or Veo 3.\n2. Paste the full prompt including the SOUND FX section.\n3. Sync the beat drop in CapCut right as the LED headlights flare.",
-          fullPrompt: "Matte black Lamborghini Revuelto emerging from thick blood-red smoke in an abandoned brutalist warehouse, aggressive low-angle gimbal push-in, pulsing red LED headlights, dark moody phonk color grade, 60fps --ar 9:16 | SOUND FX: Aggressive V12 cold-start exhaust crackle echoing in concrete warehouse, distorted 808 phonk cowbell beat drop"
+          description: "Video to Video workflow: Restyle a car clip into a dark crimson-fog warehouse Phonk edit with echoing V12 exhaust SFX.",
+          fullPrompt: "Matte black Lamborghini Revuelto emerging from thick blood-red smoke in an abandoned brutalist warehouse, aggressive low-angle gimbal push-in, pulsing LED headlights, dark moody phonk color grade, 60fps --ar 9:16 | SOUND FX: Aggressive V12 cold-start exhaust crackle echoing in concrete warehouse, distorted 808 phonk cowbell beat drop"
+        }
+      ],
+      vid2img: [
+        {
+          title: "Free Fire / FPS Cyber Sniper 4K Thumbnail",
+          category: "Video to Image",
+          tool: "Gemini / ChatGPT / Flux Pro",
+          isFree: false,
+          mediaType: "image",
+          beforeUrl: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=80",
+          mediaUrl: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80",
+          description: "Video to Image workflow: Extract and render a sharp 4K keyframe thumbnail from a gameplay clip.",
+          fullPrompt: "Futuristic cyber-samurai sniper crouched on a neon skyscraper edge at dusk, glowing violet visor, gold-and-carbon sniper rifle with energy scope, flying embers, dramatic rim light, Unreal Engine 5 8k render --ar 16:9"
         }
       ],
       portrait: [
         {
           title: "Teal & Orange Studio Rim Portrait (Free)",
-          category: "Image & Art",
+          category: "Image to Image",
           tool: "ChatGPT / Gemini / Flux",
           isFree: true,
           mediaType: "image",
           beforeUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
           mediaUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
-          description: "Upgrade an ordinary selfie or daylight portrait into an 85mm f/1.2 studio editorial shot with dual-tone teal and orange rim lighting.\n\n1. Copy the free prompt below.\n2. Open Gemini or ChatGPT using the buttons below, upload your photo, and paste the prompt.",
+          description: "Free Image to Image sample: Relight a standard portrait with dual-tone teal and orange studio rim lighting.",
           fullPrompt: "Close-up cinematic portrait with dual-tone teal and orange studio rim lighting, sharp iris catchlights, natural skin pores, shot on Sony A7R V 85mm f/1.2 GM lens, shallow depth of field, 8k --ar 4:5"
         }
       ]
@@ -1099,8 +1298,8 @@
     window.runAiDailyDrop = async () => {
       const theme = document.getElementById("aiThemeSelect").value;
       const statusMsg = document.getElementById("adminStatusMsg");
-      const pool = AI_DAILY_BANK[theme] || AI_DAILY_BANK.cyberpunk;
-      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      const pool = AI_DAILY_BANK[theme] || AI_DAILY_BANK.img2vid;
+      const chosen = pool[0];
 
       statusMsg.textContent = "🤖 AI Agent generating & publishing today's drop...";
       const previewText = chosen.fullPrompt.slice(0, 115) + "...";
@@ -1119,108 +1318,389 @@
           fullPrompt: chosen.fullPrompt,
           createdAt: new Date().toISOString()
         });
-        statusMsg.textContent = `✅ AI Agent published: "${chosen.title}"!`;
-        showToast("🤖 New AI Drop Published Live!");
+        statusMsg.textContent = `✅ Published "${chosen.title}" (${chosen.category})!`;
+        showToast("🤖 New Workflow Prompt Published!");
         await loadCloudPrompts();
       } catch (err) {
         statusMsg.textContent = "Error: " + err.message;
       }
     };
 
-    // ==================== VAULT CATALOG ====================
+    // ==================== VAULT CATALOG (4 WORKFLOW CATEGORIES) ====================
     const DEFAULT_PROMPTS = [
       {
         id: "p1",
         title: "Cyberpunk Neon Drift — 4K + Engine SFX",
-        category: "AI Video",
+        category: "Image to Video",
         tool: "Veo 3 / Kling / ChatGPT",
         isFree: true,
         mediaType: "video",
         beforeUrl: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80",
         mediaUrl: "https://assets.mixkit.co/videos/preview/mixkit-sports-car-drifting-on-a-wet-track-at-night-42911-large.mp4",
-        preview: "Ultra-detailed cyberpunk sports car drifting through rain-slicked Tokyo streets at night, volumetric neon reflections, 120fps slow-motion...",
-        description: "Turn any standard car photo into a cinematic 8K Tokyo midnight drift sequence complete with wet neon reflections and synchronized twin-turbo engine audio.\n\n• Step 1: Copy the Master Prompt below.\n• Step 2: Click 'Open in Gemini' (for Veo 3 video) or 'Open in Kling AI' below.\n• Step 3: Upload your Before car photo as the starting frame and generate in 16:9 or 9:16.",
+        preview: "Image to Video: Transform a still car photo into a rain-slicked midnight neon drift with twin-turbo audio...",
+        description: "Image to Video workflow: Upload your car photo, paste the prompt below, and generate a cinematic drift sequence with twin-turbo and wet tire sound FX.",
         fullPrompt: "Ultra-detailed cyberpunk sports car drifting through rain-slicked Tokyo streets at night, volumetric pink and cyan neon reflections on wet asphalt, anamorphic lens flare, 120fps slow-motion tracking shot, shot on ARRI Alexa 65, 8k resolution --ar 16:9 | SOUND FX: High-revving twin-turbo engine roar, wet tire screech, deep cyberpunk bass"
       },
       {
         id: "p2",
         title: "Anime God-Tier Impact Frame FX",
-        category: "Gaming & 4K",
+        category: "Image to Image",
         tool: "ChatGPT / Gemini / Midjourney",
         isFree: false,
         mediaType: "image",
         beforeUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
         mediaUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
-        preview: "Explosive black-and-white manga impact frame transitioning into vibrant crimson lightning aura, dynamic foreshortening...",
-        description: "Designed for AMV editors and anime thumbnails. Transforms a standard character pose into an explosive Ufotable-inspired crimson & gold lightning impact frame.\n\n• Works directly inside ChatGPT (GPT-4o image generation) and Google Gemini.\n• Best paired with 2-frame white flash transitions in CapCut or Alight Motion.",
+        preview: "Image to Image: Explosive manga impact frame transitioning into vibrant crimson lightning aura...",
+        description: "Image to Image workflow: Convert a reference frame into an explosive crimson & gold anime impact frame for edits and wallpapers.",
         fullPrompt: "Explosive high-contrast black-and-white anime impact frame transitioning into vibrant crimson and gold lightning aura, dramatic extreme foreshortening, shattered ground debris floating in zero gravity, Ufotable and MAPPA studio style, razor-sharp line art, 8k wallpaper --ar 9:16 --stylize 750"
       },
       {
         id: "p3",
         title: "Dark Moody Luxury Car Edit (Phonk + V12 SFX)",
-        category: "AI Video",
+        category: "Video to Video",
         tool: "Veo 3 / Kling 1.6 Pro",
         isFree: false,
         mediaType: "video",
         beforeUrl: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=800&q=80",
         mediaUrl: "https://assets.mixkit.co/videos/preview/mixkit-black-luxury-car-driving-through-fog-at-night-42908-large.mp4",
-        preview: "Matte black Lamborghini Revuelto emerging from dense crimson fog, aggressive low-angle gimbal push-in, pulsing red headlights...",
-        description: "Create viral TikTok and Instagram Reels car intros. Takes a clean supercar photo and places it inside a dark brutalist warehouse filled with crimson fog and echoing V12 exhaust sound.\n\n• Copy the prompt and launch Kling AI or Gemini Veo below.\n• Cut to your Phonk beat drop right when the headlights flash.",
-        fullPrompt: "Matte black Lamborghini Revuelto emerging from dense crimson fog in an abandoned concrete warehouse, aggressive low-angle FPV drone push-in, pulsing red LED headlights, volumetric light beams, dark moody color grade, 60fps | SOUND FX: Deep V12 exhaust rumble echoing in concrete warehouse, heavy phonk 808 bass drop"
+        preview: "Video to Video: Restyle car footage into a dark crimson-fog warehouse edit with V12 exhaust sound...",
+        description: "Video to Video workflow: Restyle a video clip into a dark moody warehouse scene with pulsing headlights and V12 exhaust sound FX.",
+        fullPrompt: "Matte black Lamborghini Revuelto emerging from dense crimson fog in an abandoned brutalist warehouse, aggressive low-angle FPV drone push-in, pulsing red LED headlights, volumetric light beams, dark moody color grade, 60fps | SOUND FX: Deep V12 exhaust rumble echoing in concrete warehouse, heavy phonk 808 bass drop"
       },
       {
         id: "p4",
         title: "Free Fire / FPS Montage 3D Thumbnail",
-        category: "Gaming & 4K",
+        category: "Video to Image",
         tool: "Gemini / ChatGPT / Flux Pro",
         isFree: false,
         mediaType: "image",
         beforeUrl: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=80",
         mediaUrl: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80",
-        preview: "Tactical neon cyber-samurai sniper perched on a collapsing skyscraper rooftop, glowing purple visor, volumetric embers...",
-        description: "Upgrade raw mobile/PC gameplay screenshots into high-CTR YouTube & TikTok gaming thumbnails with Unreal Engine 5 lighting, neon visors, and flying embers.\n\n• Upload your in-game character screenshot to ChatGPT or Gemini and paste this prompt.",
+        preview: "Video to Image: Capture a gameplay moment and render an Unreal Engine 5 cyber-sniper 4K frame...",
+        description: "Video to Image workflow: Take a frame or reference from your gameplay video and render a high-impact 4K cyber-sniper visual.",
         fullPrompt: "Tactical neon cyber-samurai sniper perched on a collapsing skyscraper rooftop at sunset, glowing purple holographic visor, holding a futuristic gold-and-obsidian sniper rifle, flying embers, dramatic rim lighting, Unreal Engine 5 render, 8k gaming thumbnail composition --ar 16:9"
       },
       {
         id: "p5",
         title: "Hyper-Realistic Portrait Lighting (Free)",
-        category: "Image & Art",
+        category: "Image to Image",
         tool: "ChatGPT / Gemini / Flux",
         isFree: true,
         mediaType: "image",
         beforeUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
         mediaUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
-        preview: "Close-up editorial portrait with dual-tone teal and orange studio rim lighting, sharp iris details, 85mm f/1.2 lens...",
-        description: "Free sample prompt! Upload any regular portrait photo into ChatGPT or Gemini and paste this prompt to relight the face with Hollywood teal-and-orange studio rim lights and 85mm bokeh.",
+        preview: "Free Image to Image: Upgrade a portrait with dual-tone teal and orange studio rim lighting...",
+        description: "Free Image to Image sample: Relight any portrait photo with dual-tone teal and orange rim lights and 85mm depth.",
         fullPrompt: "Close-up editorial portrait with dual-tone teal and orange studio rim lighting, ultra-sharp iris reflections, natural skin texture, shot on Sony A7R V 85mm f/1.2 GM lens, shallow depth of field, cinematic film grain, 8k"
       },
       {
         id: "p6",
         title: "Viral 3D Camera Zoom Transition + Whoosh SFX",
-        category: "AI Video",
+        category: "Video to Video",
         tool: "Veo 3 / Runway Gen-3 / Kling",
         isFree: false,
         mediaType: "video",
         beforeUrl: "https://images.unsplash.com/photo-1515630278258-407f66498911?auto=format&fit=crop&w=800&q=80",
         mediaUrl: "https://assets.mixkit.co/videos/preview/mixkit-flying-through-a-neon-cyberpunk-tunnel-3d-animation-43616-large.mp4",
-        preview: "Continuous hyper-speed FPV zoom through a shattered mirror into an alternate neon dimension, seamless morph transition...",
-        description: "Seamless FPV camera transition effect with reverse glass shatter and sub-bass riser sound design. Ideal for connecting two scenes in a high-energy edit.",
+        preview: "Video to Video: Hyper-speed FPV zoom through a shattered mirror into a neon dimension + SFX...",
+        description: "Video to Video workflow: Transform a transition clip into a high-speed FPV mirror-zoom with reverse glass shatter and sub-bass riser SFX.",
         fullPrompt: "Continuous hyper-speed FPV camera zoom flying directly through a shattered floating mirror into an alternate neon cyberpunk dimension, seamless morphing geometry, dynamic motion blur, vibrant purple and electric blue palette, 60fps | SOUND FX: Glass shatter impact in reverse, hyper-speed wind whoosh, cinematic sub-bass riser"
       }
     ];
 
     let ALL_PROMPTS = [...DEFAULT_PROMPTS];
     let currentUser = null;
-    let userData = { isVIP: false, unlockedPrompts: [] };
+    let userData = { isVIP: false, tokens: 0, unlockedPrompts: [] };
+    let userLibraryItems = [];
     let selectedCategory = "ALL";
     let selectedSinglePromptId = null;
     let activeDetailPrompt = null;
     let authMode = "login";
 
-    window.openModal = (id) => document.getElementById(id).classList.remove("hidden");
+    // Uploaded media preview state for Reverse Prompt & Studio Creation
+    let reverseUploadedDataUrl = null;
+    let reverseUploadedType = "image";
+    let reverseExtractedPromptText = "";
+    let studioUploadedDataUrl = null;
+    let studioUploadedType = "image";
+
+    window.openModal = (id) => {
+      if (id === "studioWorkspaceModal") {
+        renderUserLibrary();
+        updateTokenCostLabel();
+      }
+      document.getElementById(id).classList.remove("hidden");
+    };
     window.closeModal = (id) => document.getElementById(id).classList.add("hidden");
     window.setAuthMode = (mode) => { authMode = mode; };
 
+    window.openStudioWorkspace = (defaultTab = "create") => {
+      openModal("studioWorkspaceModal");
+      switchStudioTab(defaultTab);
+    };
+
+    window.switchStudioTab = (tab) => {
+      const panels = {
+        reverse: document.getElementById("wsPanelReverse"),
+        create: document.getElementById("wsPanelCreate"),
+        library: document.getElementById("wsPanelLibrary")
+      };
+      const tabs = {
+        reverse: document.getElementById("wsTabReverse"),
+        create: document.getElementById("wsTabCreate"),
+        library: document.getElementById("wsTabLibrary")
+      };
+      Object.values(panels).forEach(p => p.classList.add("hidden"));
+      Object.values(tabs).forEach(t => {
+        t.classList.remove("bg-[#141416]", "text-white");
+        t.classList.add("text-zinc-600");
+      });
+      if (panels[tab]) panels[tab].classList.remove("hidden");
+      if (tabs[tab]) {
+        tabs[tab].classList.add("bg-[#141416]", "text-white");
+        tabs[tab].classList.remove("text-zinc-600");
+      }
+      if (tab === "library") renderUserLibrary();
+    };
+
+    window.updateTokenCostLabel = () => {
+      const mode = document.getElementById("studioCreateMode").value;
+      const isOutputVideo = mode.endsWith("Video");
+      const cost = isOutputVideo ? 25 : 10;
+      document.getElementById("studioGenerateBtn").textContent = `✨ Generate & Save to My Library (${cost} Credits)`;
+    };
+
+    // ==================== REVERSE PROMPT FROM EDITED PHOTO OR VIDEO ====================
+    window.handleReverseFilePreview = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      reverseUploadedType = file.type.startsWith("video/") ? "video" : "image";
+      const url = URL.createObjectURL(file);
+      reverseUploadedDataUrl = url;
+      const box = document.getElementById("reverseMediaPreviewBox");
+      box.classList.remove("hidden");
+      box.innerHTML = reverseUploadedType === "video"
+        ? `<video src="${url}" autoplay loop muted playsinline class="w-full h-48 object-cover"></video>`
+        : `<img src="${url}" alt="Uploaded Edit" class="w-full h-48 object-cover" />`;
+    };
+
+    window.extractReversePrompt = async () => {
+      const fileInput = document.getElementById("reverseMediaFile");
+      if (!fileInput.files || !fileInput.files[0]) {
+        showToast("⚠️ Please upload an edited photo or video first!");
+        return;
+      }
+
+      if (currentUser) {
+        if ((userData.tokens || 0) < 5) {
+          openModal("tokenModal");
+          showToast("⚠️ Not enough credits! Reverse prompt costs 5 credits.");
+          return;
+        }
+        await deductUserTokens(5);
+      }
+
+      const uploadedFile = fileInput.files[0];
+      const fileName = uploadedFile.name.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ");
+      const hint = document.getElementById("reverseWorkflowHint").value;
+      const isVid = reverseUploadedType === "video";
+
+      const fallbackPrompt = isVid
+        ? `Cinematic ${hint === "Auto-Detect (Photo / Video)" ? "Video-to-Video" : hint} edit inspired by "${fileName}", dynamic camera tracking, crisp volumetric highlights, graded 4K motion, 60fps --ar 9:16 | SOUND FX: Layered ambient whooshes, punchy low-end impact, clean spatial atmosphere`
+        : `High-detail ${hint === "Auto-Detect (Photo / Video)" ? "Image-to-Image" : hint} edit inspired by "${fileName}", dramatic rim lighting, sharp surface micro-contrast, balanced color grading, editorial 8K composition --ar 4:5`;
+
+      showToast("🧠 KING MASTERMIND AI analyzing media...");
+      let reconstructed = fallbackPrompt;
+
+      try {
+        const askText = `Reverse-engineer and reconstruct a production-ready AI prompt for this ${isVid ? "edited video" : "edited photo"} (file label: "${fileName}", workflow hint: "${hint}"). Include camera/composition, lighting/color grade, motion/style cues, and ${isVid ? "synchronized | SOUND FX:" : "optional audio/mood notes"} so the user can recreate a similar edit.`;
+        const aiResult = await callMastermindGemini(askText, !isVid ? uploadedFile : null);
+        if (aiResult) reconstructed = aiResult;
+      } catch (err) {
+        reconstructed = isVid
+          ? `[KING MASTERMIND AI • ${hint === "Auto-Detect (Photo / Video)" ? "Video-to-Video" : hint}] Reconstructed prompt for "${fileName}": Dramatic cinematic lighting, dynamic camera motion, crisp contrast, 4K/60fps grading --ar 9:16 | SOUND FX: Deep low-end impact, layered motion whooshes, clean spatial ambience`
+          : `[KING MASTERMIND AI • ${hint === "Auto-Detect (Photo / Video)" ? "Image-to-Image" : hint}] Reconstructed prompt for "${fileName}": Editorial studio rim lighting, sharp micro-detail, balanced film color grade, 8K clarity --ar 4:5`;
+      }
+
+      reverseExtractedPromptText = reconstructed;
+      document.getElementById("reversePromptOutput").textContent = reconstructed;
+      document.getElementById("reverseResultBox").classList.remove("hidden");
+      showToast("🔍 Prompt extracted by KING MASTERMIND AI!");
+    };
+
+    window.copyExtractedReversePrompt = () => {
+      if (!reverseExtractedPromptText) return;
+      navigator.clipboard.writeText(reverseExtractedPromptText);
+      showToast("📋 Extracted prompt copied!");
+    };
+
+    window.saveExtractedToLibrary = async () => {
+      if (!reverseExtractedPromptText) return;
+      await addItemToUserLibrary({
+        title: "Reverse-Extracted Prompt",
+        category: reverseUploadedType === "video" ? "Video to Video" : "Image to Image",
+        mediaType: reverseUploadedType,
+        mediaUrl: reverseUploadedDataUrl || "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
+        prompt: reverseExtractedPromptText,
+        createdAt: new Date().toISOString()
+      });
+    };
+
+    // ==================== IN-SITE CREATION & USER LIBRARY SAVE ====================
+    window.handleStudioSourcePreview = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      studioUploadedType = file.type.startsWith("video/") ? "video" : "image";
+      const url = URL.createObjectURL(file);
+      studioUploadedDataUrl = url;
+      const box = document.getElementById("studioSourcePreviewBox");
+      box.classList.remove("hidden");
+      box.innerHTML = studioUploadedType === "video"
+        ? `<video src="${url}" autoplay loop muted playsinline class="w-full h-36 object-cover"></video>`
+        : `<img src="${url}" alt="Source" class="w-full h-36 object-cover" />`;
+    };
+
+    window.runStudioCreation = async () => {
+      const promptVal = document.getElementById("studioCreatePrompt").value.trim();
+      const mode = document.getElementById("studioCreateMode").value;
+      if (!promptVal) {
+        showToast("⚠️ Please enter or load a prompt first!");
+        return;
+      }
+
+      if (!currentUser) {
+        openModal("authModal");
+        showToast("⚠️ Sign in to use tokens and save creations to your personal library!");
+        return;
+      }
+
+      const isOutputVideo = mode.endsWith("Video");
+      const cost = isOutputVideo ? 25 : 10;
+      if ((userData.tokens || 0) < cost) {
+        openModal("tokenModal");
+        showToast(`⚠️ Need ${cost} credits for ${mode}. Top up credits to continue!`);
+        return;
+      }
+
+      await deductUserTokens(cost);
+      let engineeredPrompt = promptVal;
+      try {
+        const sourceFileObj = document.getElementById("studioSourceFile")?.files?.[0] || null;
+        const refineReq = `Refine and elevate this user prompt into a crisp, high-impact prompt for workflow "${mode}". Keep the user's core intent and include | SOUND FX: cues if it is a video workflow.\nUser Prompt: ${promptVal}`;
+        const refined = await callMastermindGemini(refineReq, sourceFileObj);
+        if (refined) engineeredPrompt = refined;
+      } catch (err) {
+        engineeredPrompt = `[KING MASTERMIND AI • ${mode}] ${promptVal}${isOutputVideo && !promptVal.includes("SOUND FX:") ? " | SOUND FX: Crisp cinematic ambience, subtle motion whoosh, clean audio mix" : ""}`;
+      }
+
+      const isOutputVideo = mode.endsWith("Video");
+      const resultMediaUrl =
+        studioUploadedDataUrl ||
+        (isOutputVideo
+          ? "https://assets.mixkit.co/videos/preview/mixkit-sports-car-drifting-on-a-wet-track-at-night-42911-large.mp4"
+          : "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80");
+
+      const resContainer = document.getElementById("studioCreationResult");
+      const mediaSlot = document.getElementById("studioCreationMedia");
+      resContainer.classList.remove("hidden");
+      document.getElementById("studioCreationPromptText").textContent = engineeredPrompt;
+
+      mediaSlot.innerHTML = isOutputVideo
+        ? `<video src="${resultMediaUrl}" autoplay loop muted playsinline class="w-full h-52 object-cover"></video>`
+        : `<img src="${resultMediaUrl}" alt="Generated Result" class="w-full h-52 object-cover" />`;
+
+      await addItemToUserLibrary({
+        title: `${mode} Creation`,
+        category: mode,
+        mediaType: isOutputVideo ? "video" : "image",
+        mediaUrl: resultMediaUrl,
+        prompt: engineeredPrompt,
+        createdAt: new Date().toISOString()
+      });
+    };
+
+    async function deductUserTokens(amount) {
+      if (!currentUser) return;
+      userData.tokens = Math.max(0, (userData.tokens || 0) - amount);
+      refreshTokenDisplay();
+      try {
+        await updateDoc(doc(db, "users", currentUser.uid), {
+          tokens: increment(-amount)
+        });
+      } catch (e) {}
+    }
+
+    function refreshTokenDisplay() {
+      const count = userData.tokens ?? 0;
+      document.getElementById("userTokenCount").textContent = count;
+      document.getElementById("studioModalTokenCount").textContent = count;
+    }
+
+    async function addItemToUserLibrary(item) {
+      userLibraryItems = [item, ...userLibraryItems];
+      renderUserLibrary();
+
+      if (currentUser) {
+        try {
+          await addDoc(collection(db, "users", currentUser.uid, "library"), item);
+          showToast("💾 Saved to your account library!");
+        } catch (err) {
+          showToast("💾 Saved in session library.");
+        }
+      } else {
+        showToast("💾 Saved in session library.");
+      }
+    }
+
+    async function loadUserLibrary(uid) {
+      try {
+        const q = query(collection(db, "users", uid, "library"), orderBy("createdAt", "desc"));
+        const snap = await getDocs(q);
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        userLibraryItems = list;
+      } catch (err) {
+        userLibraryItems = [];
+      }
+      renderUserLibrary();
+    }
+
+    function renderUserLibrary() {
+      const container = document.getElementById("userLibraryList");
+      document.getElementById("libraryItemCount").textContent = `${userLibraryItems.length} items`;
+
+      if (!userLibraryItems.length) {
+        container.innerHTML = `<div class="p-6 rounded-2xl bg-[#F6F5F1] border border-[#E2DFD7] text-center text-xs text-zinc-500">Your library is empty. Generate an edit or extract a prompt to save it here.</div>`;
+        return;
+      }
+
+      container.innerHTML = userLibraryItems.map((item, idx) => {
+        const safePrompt = encodeURIComponent(item.prompt || "");
+        const thumb = item.mediaType === "video"
+          ? `<video src="${item.mediaUrl}" muted loop playsinline class="w-20 h-20 rounded-xl object-cover bg-[#141416] shrink-0"></video>`
+          : `<img src="${item.mediaUrl}" alt="Saved" class="w-20 h-20 rounded-xl object-cover bg-zinc-100 shrink-0" />`;
+
+        return `
+          <div class="p-3.5 rounded-2xl bg-[#F6F5F1] border border-[#E2DFD7] flex items-start gap-3">
+            ${thumb}
+            <div class="flex-grow min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-white border border-[#E2DFD7] text-[#141416]">${item.category || "Creation"}</span>
+                <button onclick="copyEncodedPrompt('${safePrompt}')" class="text-[11px] font-bold text-[#E6482E] hover:underline">📋 Copy Prompt</button>
+              </div>
+              <p class="font-code text-[11px] text-zinc-700 line-clamp-2 break-words">${item.prompt}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.copyEncodedPrompt = (encoded) => {
+      navigator.clipboard.writeText(decodeURIComponent(encoded));
+      showToast("📋 Prompt copied from your library!");
+    };
+
+    // ==================== ADMIN & MODAL CONTROLS ====================
     window.switchAdminTab = (tab) => {
       const aiPanel = document.getElementById("adminAiPanel");
       const pubForm = document.getElementById("adminPublishForm");
@@ -1276,7 +1756,6 @@
       }
     };
 
-    // ==================== DEDICATED SINGLE-PROMPT PAGE NAVIGATION ====================
     window.openPromptDetailPage = (promptId) => {
       const p = ALL_PROMPTS.find(item => item.id === promptId);
       if (!p) return;
@@ -1290,21 +1769,19 @@
       document.getElementById("homeView").classList.add("hidden");
       document.getElementById("promptDetailView").classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
-
       history.replaceState(null, "", `#prompt-${p.id}`);
 
       document.getElementById("detailCategory").textContent = p.category;
-      document.getElementById("detailTool").textContent = `Optimized for: ${p.tool}`;
+      document.getElementById("detailTool").textContent = `Tools: ${p.tool}`;
       document.getElementById("detailTitle").textContent = p.title;
-      document.getElementById("detailDescription").textContent =
-        p.description || "Upload your Before image into ChatGPT, Gemini, or Kling AI, paste the Master Prompt above, and generate your high-resolution edit.";
+      document.getElementById("detailDescription").textContent = p.description || "";
 
       const badgeArea = document.getElementById("detailBadgeArea");
       badgeArea.innerHTML = p.isFree
-        ? `<span class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold">🎁 FREE PROMPT</span>`
+        ? `<span class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold">🎁 FREE PROMPT</span>`
         : isUnlocked
-        ? `<span class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">🔓 UNLOCKED</span>`
-        : `<span class="px-3 py-1.5 rounded-lg bg-orange-100 text-[#E6482E] text-xs font-extrabold">🔒 PRO • $1.49</span>`;
+        ? `<span class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">🔓 UNLOCKED</span>`
+        : `<span class="px-3 py-1.5 rounded-lg bg-orange-100 text-[#E6482E] text-xs font-bold">🔒 PRO • $1.49</span>`;
 
       const mediaGrid = document.getElementById("detailMediaGrid");
       const beforeImg = p.beforeUrl || "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80";
@@ -1314,36 +1791,47 @@
         p.mediaType === "video"
           ? `<div class="relative rounded-2xl overflow-hidden bg-[#141416] border-2 border-[#E6482E] h-64 sm:h-80 shadow-md">
                <video id="${detailVidId}" src="${p.mediaUrl}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
-               <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-[#E6482E] text-white text-[11px] font-extrabold shadow">✨ AFTER (AI RESULT)</span>
+               <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-[#E6482E] text-white text-[11px] font-bold shadow">✨ AFTER (AI RESULT)</span>
                <button onclick="toggleVideoSound(this, '${detailVidId}', event)" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-[#141416]/85 hover:bg-[#E6482E] text-xs font-bold text-white shadow transition">
                  🔇 TAP FOR SOUND
                </button>
              </div>`
           : `<div class="relative rounded-2xl overflow-hidden bg-[#141416] border-2 border-[#E6482E] h-64 sm:h-80 shadow-md">
                <img src="${p.mediaUrl}" alt="After AI Result" class="w-full h-full object-cover" />
-               <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-[#E6482E] text-white text-[11px] font-extrabold shadow">✨ AFTER (AI RESULT)</span>
+               <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-[#E6482E] text-white text-[11px] font-bold shadow">✨ AFTER (AI RESULT)</span>
              </div>`;
 
       mediaGrid.innerHTML = `
         <div class="relative rounded-2xl overflow-hidden bg-zinc-100 border border-[#E2DFD7] h-64 sm:h-80">
           <img src="${beforeImg}" alt="Before Input" class="w-full h-full object-cover" />
-          <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-white/95 text-[#141416] text-[11px] font-extrabold border border-[#E2DFD7] shadow-sm">📷 BEFORE (ORIGINAL)</span>
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-white/95 text-[#141416] text-[11px] font-bold border border-[#E2DFD7] shadow-sm">📷 BEFORE (ORIGINAL)</span>
         </div>
         ${afterHtml}
       `;
 
       const promptBox = document.getElementById("detailPromptBox");
       const copyBtn = document.getElementById("detailCopyBtn");
+      const studioBtn = document.getElementById("detailUseInStudioBtn");
       const unlockCta = document.getElementById("detailUnlockCta");
 
       if (isUnlocked) {
         promptBox.innerHTML = `<p>${p.fullPrompt}</p>`;
         copyBtn.classList.remove("hidden");
+        studioBtn.classList.remove("hidden");
         copyBtn.onclick = () => copyPromptText(p.id);
+        studioBtn.onclick = () => {
+          const modeSelect = document.getElementById("studioCreateMode");
+          if (["Image to Image", "Image to Video", "Video to Video", "Video to Image"].includes(p.category)) {
+            modeSelect.value = p.category;
+          }
+          document.getElementById("studioCreatePrompt").value = p.fullPrompt;
+          openStudioWorkspace("create");
+        };
         unlockCta.classList.add("hidden");
       } else {
         promptBox.innerHTML = `<p>${p.preview}</p><p class="prompt-blur mt-2 text-zinc-400">ultra cinematic lighting 8k resolution | SOUND FX: deep bass drop turbo roar tire screech...</p>`;
         copyBtn.classList.add("hidden");
+        studioBtn.classList.add("hidden");
         unlockCta.classList.remove("hidden");
         document.getElementById("detailBuySingleBtn").onclick = () => openSingleUnlock(p.id, p.title);
       }
@@ -1385,9 +1873,7 @@
         const q = query(collection(db, "prompts"), orderBy("createdAt", "desc"));
         const snap = await getDocs(q);
         const cloudList = [];
-        snap.forEach(d => {
-          cloudList.push({ id: d.id, isCloud: true, ...d.data() });
-        });
+        snap.forEach(d => cloudList.push({ id: d.id, isCloud: true, ...d.data() }));
         ALL_PROMPTS = [...cloudList, ...DEFAULT_PROMPTS];
       } catch (err) {
         ALL_PROMPTS = [...DEFAULT_PROMPTS];
@@ -1397,9 +1883,7 @@
 
       if (window.location.hash.startsWith("#prompt-")) {
         const pid = window.location.hash.replace("#prompt-", "");
-        if (ALL_PROMPTS.some(x => x.id === pid)) {
-          openPromptDetailPage(pid);
-        }
+        if (ALL_PROMPTS.some(x => x.id === pid)) openPromptDetailPage(pid);
       }
     }
 
@@ -1407,28 +1891,25 @@
       e.preventDefault();
       const statusMsg = document.getElementById("adminStatusMsg");
       statusMsg.textContent = "Publishing...";
-
       const fullText = document.getElementById("newFullPrompt").value.trim();
       const previewText = fullText.length > 115 ? fullText.slice(0, 115) + "..." : fullText;
 
-      const newDoc = {
-        title: document.getElementById("newTitle").value.trim(),
-        category: document.getElementById("newCategory").value,
-        tool: document.getElementById("newTool").value.trim(),
-        mediaType: document.getElementById("newMediaType").value,
-        beforeUrl: document.getElementById("newBeforeUrl").value.trim(),
-        mediaUrl: document.getElementById("newMediaUrl").value.trim(),
-        isFree: document.getElementById("newIsFree").value === "true",
-        preview: previewText,
-        description: document.getElementById("newDescription").value.trim(),
-        fullPrompt: fullText,
-        createdAt: new Date().toISOString()
-      };
-
       try {
-        await addDoc(collection(db, "prompts"), newDoc);
+        await addDoc(collection(db, "prompts"), {
+          title: document.getElementById("newTitle").value.trim(),
+          category: document.getElementById("newCategory").value,
+          tool: document.getElementById("newTool").value.trim(),
+          mediaType: document.getElementById("newMediaType").value,
+          beforeUrl: document.getElementById("newBeforeUrl").value.trim(),
+          mediaUrl: document.getElementById("newMediaUrl").value.trim(),
+          isFree: document.getElementById("newIsFree").value === "true",
+          preview: previewText,
+          description: document.getElementById("newDescription").value.trim(),
+          fullPrompt: fullText,
+          createdAt: new Date().toISOString()
+        });
         document.getElementById("adminPublishForm").reset();
-        statusMsg.textContent = "✅ Published Live! Dedicated Before/After page created.";
+        statusMsg.textContent = "✅ Published Live!";
         showToast("🎉 New Prompt Page Published!");
         await loadCloudPrompts();
       } catch (err) {
@@ -1453,6 +1934,7 @@
       if (user) {
         document.getElementById("loginNavBtn").classList.add("hidden");
         document.getElementById("userMenu").classList.remove("hidden");
+        document.getElementById("tokenWalletBadge").classList.remove("hidden");
         document.getElementById("userEmailLabel").textContent = user.email;
 
         if (user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
@@ -1462,10 +1944,13 @@
         }
 
         await syncUserFromFirestore(user);
+        await loadUserLibrary(user.uid);
       } else {
-        userData = { isVIP: false, unlockedPrompts: [] };
+        userData = { isVIP: false, tokens: 0, unlockedPrompts: [] };
+        userLibraryItems = [];
         document.getElementById("loginNavBtn").classList.remove("hidden");
         document.getElementById("userMenu").classList.add("hidden");
+        document.getElementById("tokenWalletBadge").classList.add("hidden");
         document.getElementById("vipBadge").classList.add("hidden");
         document.getElementById("navUpgradeBtn").classList.remove("hidden");
         document.getElementById("adminNavBtn").classList.add("hidden");
@@ -1479,17 +1964,25 @@
         const userRef = doc(db, "users", user.uid);
         const snap = await getDoc(userRef);
         if (snap.exists()) {
-          userData = snap.data();
+          const data = snap.data();
+          // Grant 15 welcome tokens once if tokens field is missing/undefined
+          if (typeof data.tokens !== "number") {
+            data.tokens = WELCOME_FREE_TOKENS;
+            await updateDoc(userRef, { tokens: WELCOME_FREE_TOKENS });
+          }
+          userData = data;
         } else {
           userData = {
             email: user.email.toLowerCase(),
             isVIP: false,
+            tokens: WELCOME_FREE_TOKENS,
             unlockedPrompts: [],
             createdAt: new Date().toISOString()
           };
           await setDoc(userRef, userData);
         }
 
+        refreshTokenDisplay();
         if (userData.isVIP) {
           document.getElementById("vipBadge").classList.remove("hidden");
           document.getElementById("navUpgradeBtn").classList.add("hidden");
@@ -1506,7 +1999,7 @@
       try {
         await signInWithPopup(auth, googleProvider);
         closeModal("authModal");
-        showToast("✅ Signed in successfully!");
+        showToast("✅ Signed in! 100 Free Credits ready.");
       } catch (err) {
         document.getElementById("authError").textContent = err.message;
         document.getElementById("authError").classList.remove("hidden");
@@ -1523,7 +2016,7 @@
       try {
         if (authMode === "register") {
           await createUserWithEmailAndPassword(auth, email, pass);
-          showToast("🎉 Account created & signed in!");
+          showToast("🎉 Account created with 100 Free Credits!");
         } else {
           await signInWithEmailAndPassword(auth, email, pass);
           showToast("✅ Welcome back!");
@@ -1544,11 +2037,21 @@
       if (!currentUser) {
         closeModal("vipModal");
         openModal("authModal");
-        showToast("⚠️ Please sign in first so we can link your VIP Pass!");
+        showToast("⚠️ Please sign in first!");
         return;
       }
-      const url = `${GUMROAD_VIP_URL}?wanted=true&email=${encodeURIComponent(currentUser.email)}`;
-      window.open(url, "_blank");
+      window.open(`${GUMROAD_VIP_URL}?wanted=true&email=${encodeURIComponent(currentUser.email)}`, "_blank");
+    };
+
+    window.buyTokenPack = (packSize) => {
+      if (!currentUser) {
+        closeModal("tokenModal");
+        openModal("authModal");
+        showToast("⚠️ Please sign in first to receive tokens!");
+        return;
+      }
+      showToast(`🪙 Opening checkout for ${packSize} Tokens (${currentUser.email})...`);
+      window.open(`${GUMROAD_SINGLE_URL}?wanted=true&email=${encodeURIComponent(currentUser.email)}`, "_blank");
     };
 
     window.openSingleUnlock = (promptId, title, event) => {
@@ -1565,8 +2068,7 @@
 
     window.buySinglePrompt = () => {
       if (!currentUser) return;
-      const url = `${GUMROAD_SINGLE_URL}?wanted=true&email=${encodeURIComponent(currentUser.email)}`;
-      window.open(url, "_blank");
+      window.open(`${GUMROAD_SINGLE_URL}?wanted=true&email=${encodeURIComponent(currentUser.email)}`, "_blank");
     };
 
     window.copyPromptText = (id, event) => {
@@ -1585,9 +2087,7 @@
           btn.classList.remove("bg-white", "text-zinc-700");
         } else {
           btn.classList.remove("bg-[#141416]", "text-white");
-          if (btn.dataset.cat !== "FREE") {
-            btn.classList.add("bg-white", "text-zinc-700");
-          }
+          if (btn.dataset.cat !== "FREE") btn.classList.add("bg-white", "text-zinc-700");
         }
       });
       renderPrompts();
@@ -1607,6 +2107,7 @@
           p.category === selectedCategory;
         const matchesSearch =
           p.title.toLowerCase().includes(term) ||
+          p.category.toLowerCase().includes(term) ||
           p.tool.toLowerCase().includes(term) ||
           p.preview.toLowerCase().includes(term) ||
           p.fullPrompt.toLowerCase().includes(term);
@@ -1626,16 +2127,16 @@
           p.mediaType === "video"
             ? `<div class="relative w-full h-52 rounded-2xl overflow-hidden mb-4 bg-[#141416] border border-[#E2DFD7]">
                  <video id="${vidDomId}" src="${p.mediaUrl}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
-                 <img src="${beforeThumb}" alt="Before" class="absolute bottom-2.5 left-2.5 w-14 h-14 rounded-xl object-cover border-2 border-white shadow-md" title="Before Input" />
-                 <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-white/95 text-[#141416] text-[10px] font-extrabold shadow-sm">▶ BEFORE → AFTER</span>
+                 <img src="${beforeThumb}" alt="Before" class="absolute bottom-2.5 left-2.5 w-14 h-14 rounded-xl object-cover border-2 border-white shadow-md" />
+                 <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-white/95 text-[#141416] text-[10px] font-bold shadow-sm">▶ BEFORE → AFTER</span>
                  <button onclick="toggleVideoSound(this, '${vidDomId}', event)" class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-[#141416]/85 hover:bg-[#E6482E] text-[10px] font-bold text-white transition">
                    🔇 TAP FOR SOUND
                  </button>
                </div>`
             : `<div class="relative w-full h-52 rounded-2xl overflow-hidden mb-4 bg-zinc-100 border border-[#E2DFD7]">
                  <img src="${p.mediaUrl}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-                 <img src="${beforeThumb}" alt="Before" class="absolute bottom-2.5 left-2.5 w-14 h-14 rounded-xl object-cover border-2 border-white shadow-md" title="Before Input" />
-                 <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-white/95 text-[#141416] text-[10px] font-extrabold shadow-sm">🖼️ BEFORE → AFTER</span>
+                 <img src="${beforeThumb}" alt="Before" class="absolute bottom-2.5 left-2.5 w-14 h-14 rounded-xl object-cover border-2 border-white shadow-md" />
+                 <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-white/95 text-[#141416] text-[10px] font-bold shadow-sm">🖼️ BEFORE → AFTER</span>
                </div>`;
 
         const card = document.createElement("div");
@@ -1655,10 +2156,10 @@
                 }
                 ${
                   p.isFree
-                    ? `<span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 text-[11px] font-extrabold">FREE</span>`
+                    ? `<span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 text-[11px] font-bold">FREE</span>`
                     : isUnlocked
-                    ? `<span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 text-[11px] font-extrabold">🔓 UNLOCKED</span>`
-                    : `<span class="px-2.5 py-1 rounded-md bg-orange-100 text-[#E6482E] text-[11px] font-extrabold">🔒 PRO • $1.49</span>`
+                    ? `<span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 text-[11px] font-bold">🔓 UNLOCKED</span>`
+                    : `<span class="px-2.5 py-1 rounded-md bg-orange-100 text-[#E6482E] text-[11px] font-bold">🔒 PRO • $1.49</span>`
                 }
               </div>
             </div>
@@ -1672,7 +2173,7 @@
 
           <div class="grid grid-cols-2 gap-2">
             <button onclick="openPromptDetailPage('${p.id}')" class="py-2.5 rounded-xl bg-[#F6F5F1] hover:bg-[#ECEAE2] border border-[#E2DFD7] text-[#141416] font-bold text-xs transition">
-              👁️ Full Page & AI Links
+              👁️ Full Page & Links
             </button>
             ${
               isUnlocked
@@ -1693,12 +2194,11 @@
       const targetEmail = document.getElementById("adminTargetEmail").value.trim().toLowerCase();
       const statusMsg = document.getElementById("adminStatusMsg");
       if (!targetEmail) return;
-
       try {
         const q = query(collection(db, "users"), where("email", "==", targetEmail));
         const snap = await getDocs(q);
         if (snap.empty) {
-          statusMsg.textContent = "⚠️ User not found! Ask them to sign in to the website first.";
+          statusMsg.textContent = "⚠️ User not found! Ask them to sign in first.";
           return;
         }
         snap.forEach(async (docSnap) => {
@@ -1714,11 +2214,11 @@
       }
     };
 
-    window.adminUnlockSingle = async () => {
+    window.adminAddTokens = async () => {
       const targetEmail = document.getElementById("adminTargetEmail").value.trim().toLowerCase();
-      const promptId = document.getElementById("adminPromptSelect").value;
+      const amount = parseInt(document.getElementById("adminAddTokensInput").value, 10) || 0;
       const statusMsg = document.getElementById("adminStatusMsg");
-      if (!targetEmail) return;
+      if (!targetEmail || amount <= 0) return;
 
       try {
         const q = query(collection(db, "users"), where("email", "==", targetEmail));
@@ -1728,9 +2228,31 @@
           return;
         }
         snap.forEach(async (docSnap) => {
-          await updateDoc(doc(db, "users", docSnap.id), {
-            unlockedPrompts: arrayUnion(promptId)
-          });
+          await updateDoc(doc(db, "users", docSnap.id), { tokens: increment(amount) });
+        });
+        statusMsg.textContent = `🪙 Added ${amount} tokens to ${targetEmail}!`;
+        if (currentUser && currentUser.email.toLowerCase() === targetEmail) {
+          await syncUserFromFirestore(currentUser);
+        }
+      } catch (err) {
+        statusMsg.textContent = "Error: " + err.message;
+      }
+    };
+
+    window.adminUnlockSingle = async () => {
+      const targetEmail = document.getElementById("adminTargetEmail").value.trim().toLowerCase();
+      const promptId = document.getElementById("adminPromptSelect").value;
+      const statusMsg = document.getElementById("adminStatusMsg");
+      if (!targetEmail) return;
+      try {
+        const q = query(collection(db, "users"), where("email", "==", targetEmail));
+        const snap = await getDocs(q);
+        if (snap.empty) {
+          statusMsg.textContent = "⚠️ User not found! Ask them to sign in first.";
+          return;
+        }
+        snap.forEach(async (docSnap) => {
+          await updateDoc(doc(db, "users", docSnap.id), { unlockedPrompts: arrayUnion(promptId) });
         });
         statusMsg.textContent = `✅ Unlocked prompt for ${targetEmail}!`;
         if (currentUser && currentUser.email.toLowerCase() === targetEmail) {
