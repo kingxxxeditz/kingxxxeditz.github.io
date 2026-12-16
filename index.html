@@ -1592,8 +1592,6 @@ Rules you must always follow:
       } catch (err) {
         engineeredPrompt = `[KING MASTERMIND AI • ${mode}] ${promptVal}${isOutputVideo && !promptVal.includes("SOUND FX:") ? " | SOUND FX: Crisp cinematic ambience, subtle motion whoosh, clean audio mix" : ""}`;
       }
-
-      const isOutputVideo = mode.endsWith("Video");
       const resultMediaUrl =
         studioUploadedDataUrl ||
         (isOutputVideo
