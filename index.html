@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KING XXX EDITZ | Pro AI Prompts & Video Editing Vault</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #07070b;
+      color: #f4f4f6;
+    }
+    .font-brand {
+      font-family: 'Orbitron', sans-serif;
+    }
+    .neon-border {
+      box-shadow: 0 0 20px rgba(236, 72, 153, 0.25), inset 0 0 15px rgba(168, 85, 247, 0.15);
+    }
+    .prompt-blur {
+      filter: blur(5px);
+      user-select: none;
+      pointer-events: none;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0d0d14; }
+    ::-webkit-scrollbar-thumb { background: #3b0764; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-pink-500 selection:text-white">
+
+  <!-- TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#07070b]/85 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-pink-600 via-purple-600 to-amber-400 flex items-center justify-center font-brand font-black text-white shadow-lg shadow-pink-600/30">
+          K
+        </div>
+        <div>
+          <h1 class="font-brand font-extrabold text-sm sm:text-lg tracking-wider bg-gradient-to-r from-white via-pink-200 to-purple-300 bg-clip-text text-transparent">
+            KING XXX EDITZ
+          </h1>
+          <p class="text-[10px] text-zinc-400 tracking-widest uppercase">AI Prompts & Edit Vault</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Admin Button (Visible only to Admin Email) -->
+        <button id="adminNavBtn" onclick="openModal('adminModal')" class="hidden px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-300 text-xs font-bold hover:bg-amber-500/30 transition">
+          👑 Admin
+        </button>
+
+        <!-- VIP Status Badge -->
+        <span id="vipBadge" class="hidden px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 to-pink-600 text-white text-xs font-extrabold tracking-wide shadow-md">
+          ⚡ VIP ACTIVE
+        </span>
+
+        <!-- Upgrade VIP Button -->
+        <button id="navUpgradeBtn" onclick="openModal('vipModal')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-pink-600/25 transition">
+          VIP Pass • $4.99/mo
+        </button>
+
+        <!-- Auth Buttons -->
+        <button id="loginNavBtn" onclick="openModal('authModal')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-semibold transition">
+          Sign In
+        </button>
+
+        <div id="userMenu" class="hidden flex items-center gap-2">
+          <span id="userEmailLabel" class="hidden md:inline text-xs text-zinc-400 max-w-[140px] truncate"></span>
+          <button onclick="handleLogout()" class="px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-300 text-xs font-semibold transition">
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <main class="flex-grow">
+    <section class="relative overflow-hidden py-12 sm:py-16 px-4 border-b border-white/5">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(219,39,119,0.18),_transparent_60%)] pointer-events-none"></div>
+      <div class="max-w-4xl mx-auto text-center relative z-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-pink-300 font-medium mb-5">
+          <span>🔥 New 2026 Midjourney, Sora, Kling & CapCut/AE Prompts Added</span>
+        </div>
+        <h2 class="font-brand text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight mb-4">
+          CREATE VIRAL <span class="bg-gradient-to-r from-pink-500 via-purple-400 to-amber-300 bg-clip-text text-transparent">CINEMATIC EDITS</span> IN SECONDS
+        </h2>
+        <p class="text-zinc-400 text-sm sm:text-base max-w-2xl mx-auto mb-8">
+          Unlock battle-tested AI video & image prompts, 4K gaming montage workflows, and color grading presets crafted by <strong class="text-white">KING XXX EDITZ</strong>.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button onclick="openModal('vipModal')" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 hover:opacity-95 text-white font-bold text-sm sm:text-base shadow-xl shadow-pink-600/30 transition transform hover:-translate-y-0.5">
+            🚀 Unlock All Prompts ($4.99/mo)
+          </button>
+          <a href="#vault" class="px-6 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-sm sm:text-base transition">
+            Browse Prompt Vault ↓
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER & SEARCH BAR -->
+    <section id="vault" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-16">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <!-- Category Pills -->
+        <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
+          <button onclick="setCategory('ALL')" data-cat="ALL" class="cat-btn active px-4 py-2 rounded-xl text-xs font-bold bg-pink-600 text-white transition">All Prompts</button>
+          <button onclick="setCategory('AI Video')" data-cat="AI Video" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-zinc-300 hover:bg-white/10 transition">🎬 AI Video (Sora/Kling)</button>
+          <button onclick="setCategory('Gaming & 4K')" data-cat="Gaming & 4K" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-zinc-300 hover:bg-white/10 transition">🎮 Gaming & 4K</button>
+          <button onclick="setCategory('Image & Art')" data-cat="Image & Art" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-zinc-300 hover:bg-white/10 transition">🎨 Midjourney / Flux</button>
+          <button onclick="setCategory('FREE')" data-cat="FREE" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition">🎁 Free Samples</button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-72">
+          <input type="text" id="searchInput" oninput="renderPrompts()" placeholder="Search prompts, styles..." class="w-full pl-4 pr-10 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-pink-500" />
+          <span class="absolute right-3.5 top-2.5 text-zinc-500 text-sm">🔍</span>
+        </div>
+      </div>
+
+      <!-- PROMPTS GRID -->
+      <div id="promptsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Cards injected via JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-[#050508] py-8 px-4 text-center text-xs text-zinc-500">
+    <p class="font-brand text-zinc-300 font-bold tracking-wider mb-1">KING XXX EDITZ</p>
+    <p>© 2026 KING XXX EDITZ. All Rights Reserved. Payments securely processed via Gumroad.</p>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. AUTH MODAL (LOGIN / REGISTER) -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#111119] border border-white/15 rounded-3xl max-w-md w-full p-6 sm:p-8 relative neon-border">
+      <button onclick="closeModal('authModal')" class="absolute top-5 right-5 text-zinc-400 hover:text-white text-lg">✕</button>
+      <h3 class="font-brand text-xl font-black text-white mb-1">MEMBER ACCESS</h3>
+      <p class="text-xs text-zinc-400 mb-6">Sign in to sync your unlocked prompts and VIP Pass across devices.</p>
+
+      <!-- Google Sign-In -->
+      <button onclick="handleGoogleLogin()" class="w-full py-3 px-4 rounded-xl bg-white text-black font-bold text-sm flex items-center justify-center gap-2.5 hover:bg-zinc-200 transition mb-4">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-5 h-5" alt="Google">
+        Continue with Google
+      </button>
+
+      <div class="relative flex py-2 items-center mb-4">
+        <div class="flex-grow border-t border-white/10"></div>
+        <span class="flex-shrink mx-3 text-[11px] text-zinc-500 uppercase">Or with Email</span>
+        <div class="flex-grow border-t border-white/10"></div>
+      </div>
+
+      <form onsubmit="handleEmailAuth(event)" class="space-y-3.5">
+        <input type="email" id="authEmail" required placeholder="Enter your email address" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-pink-500" />
+        <input type="password" id="authPassword" required minlength="6" placeholder="Password (min 6 characters)" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-pink-500" />
+        <p id="authError" class="text-xs text-red-400 hidden"></p>
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <button type="submit" onclick="setAuthMode('login')" class="py-3 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-bold text-sm transition">
+            Sign In
+          </button>
+          <button type="submit" onclick="setAuthMode('register')" class="py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-sm transition">
+            Create Account
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. VIP ALL-ACCESS MODAL ($4.99/mo) -->
+  <div id="vipModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#111119] border border-pink-500/40 rounded-3xl max-w-md w-full p-6 sm:p-8 relative neon-border">
+      <button onclick="closeModal('vipModal')" class="absolute top-5 right-5 text-zinc-400 hover:text-white text-lg">✕</button>
+      <span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-300 text-xs font-bold uppercase tracking-wider">Best Value</span>
+      <h3 class="font-brand text-2xl font-black text-white mt-3 mb-1">VIP ALL-ACCESS PASS</h3>
+      <p class="text-xs text-zinc-400 mb-5">Unlock every single Pro AI Prompt & Video Edit preset in the vault.</p>
+
+      <div class="p-4 rounded-2xl bg-white/5 border border-white/10 mb-5">
+        <div class="flex items-baseline gap-1 mb-3">
+          <span class="text-3xl font-black text-white">$4.99</span>
+          <span class="text-xs text-zinc-400">/ month (Cancel anytime)</span>
+        </div>
+        <ul class="space-y-2 text-xs text-zinc-300">
+          <li>✅ Instant access to ALL locked Pro Prompts</li>
+          <li>✅ Weekly new Sora, Kling, Midjourney & Gaming prompts</li>
+          <li>✅ Pay via PayPal, Google Pay, Apple Pay, or Card</li>
+        </ul>
+      </div>
+
+      <button onclick="buyVIP()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-bold text-sm shadow-lg shadow-pink-600/30 transition">
+        Proceed to Checkout ($4.99/mo) →
+      </button>
+      <p class="text-[11px] text-zinc-500 text-center mt-3">
+        Use the same email address at Gumroad checkout so your account unlocks smoothly.
+      </p>
+    </div>
+  </div>
+
+  <!-- 3. SINGLE PROMPT UNLOCK MODAL ($1.49) -->
+  <div id="singleModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#111119] border border-purple-500/40 rounded-3xl max-w-md w-full p-6 sm:p-8 relative neon-border">
+      <button onclick="closeModal('singleModal')" class="absolute top-5 right-5 text-zinc-400 hover:text-white text-lg">✕</button>
+      <span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-bold uppercase">One-Time Unlock</span>
+      <h3 id="singleModalTitle" class="font-brand text-xl font-black text-white mt-3 mb-2">Unlock Pro Prompt</h3>
+      <p class="text-xs text-zinc-400 mb-5">Get permanent access to this prompt, or upgrade to VIP for all prompts.</p>
+
+      <div class="space-y-3">
+        <button onclick="buySinglePrompt()" class="w-full py-3.5 rounded-2xl bg-white text-black hover:bg-zinc-200 font-bold text-sm transition">
+          Buy This Prompt Only — $1.49
+        </button>
+        <button onclick="closeModal('singleModal'); openModal('vipModal');" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-600 to-purple-600 text-white font-bold text-sm transition">
+          Or Unlock ALL Prompts — $4.99/mo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. ADMIN UNLOCK PANEL (FOR OWNER ONLY) -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#111119] border border-amber-400/50 rounded-3xl max-w-md w-full p-6 sm:p-8 relative">
+      <button onclick="closeModal('adminModal')" class="absolute top-5 right-5 text-zinc-400 hover:text-white text-lg">✕</button>
+      <h3 class="font-brand text-lg font-black text-amber-300 mb-1">👑 ADMIN CONTROL PANEL</h3>
+      <p class="text-xs text-zinc-400 mb-5">Grant or revoke VIP / Single Prompt access for any customer email.</p>
+
+      <div class="space-y-3">
+        <div>
+          <label class="text-xs text-zinc-400 block mb-1">Customer Email</label>
+          <input type="email" id="adminTargetEmail" placeholder="customer@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="adminSetVIP(true)" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+            ✅ Activate VIP
+          </button>
+          <button onclick="adminSetVIP(false)" class="py-2.5 rounded-xl bg-red-600/80 hover:bg-red-600 text-white text-xs font-bold">
+            ❌ Revoke VIP
+          </button>
+        </div>
+
+        <div class="pt-3 border-t border-white/10">
+          <label class="text-xs text-zinc-400 block mb-1">Or Unlock Specific Prompt ID</label>
+          <div class="flex gap-2">
+            <select id="adminPromptSelect" class="flex-grow px-3 py-2.5 rounded-xl bg-[#1a1a26] border border-white/10 text-xs text-white"></select>
+            <button onclick="adminUnlockSingle()" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold">
+              Unlock
+            </button>
+          </div>
+        </div>
+        <p id="adminStatusMsg" class="text-xs text-amber-300 pt-1"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl bg-zinc-900 border border-pink-500/40 text-white text-xs font-semibold shadow-2xl"></div>
+
+  <!-- ==================== FIREBASE & APP LOGIC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, arrayUnion, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // YOUR FIREBASE CONFIGURATION
+    const firebaseConfig = {
+      apiKey: "AIzaSyDH7F2zGkz9MAM0rCHho85yg7Xgt91GbsU",
+      authDomain: "king-xxx-editz.firebaseapp.com",
+      projectId: "king-xxx-editz",
+      storageBucket: "king-xxx-editz.firebasestorage.app",
+      messagingSenderId: "309609088821",
+      appId: "1:309609088821:web:940b8b6d13498e5d68ee7c",
+      measurementId: "G-9R645ZT53X"
+    };
+
+    // YOUR GUMROAD CHECKOUT LINKS
+    const GUMROAD_VIP_URL = "https://kingmaker330.gumroad.com/l/zptmlf";
+    const GUMROAD_SINGLE_URL = "https://kingmaker330.gumroad.com/l/zdeay";
+    const ADMIN_EMAIL = "g.k.r.000.king@gmail.com";
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    // PROMPT CATALOG (You can add more prompts anytime!)
+    const PROMPTS = [
+      {
+        id: "p1",
+        title: "Cyberpunk Neon Drift — 4K Cinematic",
+        category: "AI Video",
+        tool: "Kling AI / Sora",
+        isFree: true,
+        preview: "Ultra-detailed cyberpunk sports car drifting through rain-slicked Tokyo streets at night, volumetric neon reflections, 120fps slow-motion...",
+        fullPrompt: "Ultra-detailed cyberpunk sports car drifting through rain-slicked Tokyo streets at night, volumetric pink and cyan neon reflections on wet asphalt, anamorphic lens flare, 120fps slow-motion tracking shot, shot on ARRI Alexa 65, 8k resolution, photorealistic, hyper-detailed smoke and sparks --ar 16:9"
+      },
+      {
+        id: "p2",
+        title: "Anime God-Tier Impact Frame FX",
+        category: "Gaming & 4K",
+        tool: "Midjourney v6 / Runway",
+        isFree: false,
+        preview: "Explosive black-and-white manga impact frame transitioning into vibrant crimson lightning aura, dynamic foreshortening...",
+        fullPrompt: "Explosive high-contrast black-and-white anime impact frame transitioning into vibrant crimson and gold lightning aura, dramatic extreme foreshortening, shattered ground debris floating in zero gravity, Ufotable and MAPPA studio style, razor-sharp line art, 8k wallpaper --ar 9:16 --stylize 750"
+      },
+      {
+        id: "p3",
+        title: "Dark Moody Luxury Car Edit (Phonk)",
+        category: "AI Video",
+        tool: "Kling 1.6 Pro / Luma",
+        isFree: false,
+        preview: "Matte black Lamborghini Revuelto emerging from dense crimson fog, aggressive low-angle gimbal push-in, pulsing red headlights...",
+        fullPrompt: "Matte black Lamborghini Revuelto emerging from dense crimson fog in an abandoned concrete warehouse, aggressive low-angle FPV drone push-in, pulsing red LED headlights, volumetric light beams, dark moody color grade, 60fps smooth motion blur, commercial automotive cinematography"
+      },
+      {
+        id: "p4",
+        title: "Free Fire / FPS Montage 3D Thumbnail",
+        category: "Gaming & 4K",
+        tool: "Midjourney / Flux Pro",
+        isFree: false,
+        preview: "Tactical neon cyber-samurai sniper perched on a collapsing skyscraper rooftop, glowing purple visor, volumetric embers...",
+        fullPrompt: "Tactical neon cyber-samurai sniper perched on a collapsing skyscraper rooftop at sunset, glowing purple holographic visor, holding a futuristic gold-and-obsidian sniper rifle, flying embers, dramatic rim lighting, Unreal Engine 5 render, 8k gaming thumbnail composition --ar 16:9"
+      },
+      {
+        id: "p5",
+        title: "Hyper-Realistic Portrait Lighting (Free)",
+        category: "Image & Art",
+        tool: "Flux / Midjourney",
+        isFree: true,
+        preview: "Close-up editorial portrait with dual-tone teal and orange studio rim lighting, sharp iris details, 85mm f/1.2 lens...",
+        fullPrompt: "Close-up editorial portrait with dual-tone teal and orange studio rim lighting, ultra-sharp iris reflections, natural skin texture, shot on Sony A7R V 85mm f/1.2 GM lens, shallow depth of field, cinematic film grain, 8k"
+      },
+      {
+        id: "p6",
+        title: "Viral TikTok 3D Camera Zoom Transition",
+        category: "AI Video",
+        tool: "Runway Gen-3 / Kling",
+        isFree: false,
+        preview: "Continuous hyper-speed FPV zoom through a shattered mirror into an alternate neon dimension, seamless morph transition...",
+        fullPrompt: "Continuous hyper-speed FPV camera zoom flying directly through a shattered floating mirror into an alternate neon cyberpunk dimension, seamless morphing geometry, dynamic motion blur, vibrant purple and electric blue palette, 60fps loopable transition"
+      }
+    ];
+
+    // App State
+    let currentUser = null;
+    let userData = { isVIP: false, unlockedPrompts: [] };
+    let selectedCategory = "ALL";
+    let selectedSinglePromptId = null;
+    let authMode = "login";
+
+    // Expose functions to global window for HTML onclick handlers
+    window.openModal = (id) => document.getElementById(id).classList.remove("hidden");
+    window.closeModal = (id) => document.getElementById(id).classList.add("hidden");
+    window.setAuthMode = (mode) => { authMode = mode; };
+
+    window.showToast = (msg) => {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 3200);
+    };
+
+    // Populate Admin Select Dropdown
+    const adminSelect = document.getElementById("adminPromptSelect");
+    PROMPTS.filter(p => !p.isFree).forEach(p => {
+      const opt = document.createElement("option");
+      opt.value = p.id;
+      opt.textContent = `${p.id.toUpperCase()} - ${p.title}`;
+      adminSelect.appendChild(opt);
+    });
+
+    // Listen to Firebase Auth State
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (user) {
+        document.getElementById("loginNavBtn").classList.add("hidden");
+        document.getElementById("userMenu").classList.remove("hidden");
+        document.getElementById("userEmailLabel").textContent = user.email;
+
+        if (user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+          document.getElementById("adminNavBtn").classList.remove("hidden");
+        } else {
+          document.getElementById("adminNavBtn").classList.add("hidden");
+        }
+
+        await syncUserFromFirestore(user);
+      } else {
+        userData = { isVIP: false, unlockedPrompts: [] };
+        document.getElementById("loginNavBtn").classList.remove("hidden");
+        document.getElementById("userMenu").classList.add("hidden");
+        document.getElementById("vipBadge").classList.add("hidden");
+        document.getElementById("navUpgradeBtn").classList.remove("hidden");
+        document.getElementById("adminNavBtn").classList.add("hidden");
+      }
+      renderPrompts();
+    });
+
+    // Load or Create User Document in Firestore
+    async function syncUserFromFirestore(user) {
+      try {
+        const userRef = doc(db, "users", user.uid);
+        const snap = await getDoc(userRef);
+        if (snap.exists()) {
+          userData = snap.data();
+        } else {
+          userData = {
+            email: user.email.toLowerCase(),
+            isVIP: false,
+            unlockedPrompts: [],
+            createdAt: new Date().toISOString()
+          };
+          await setDoc(userRef, userData);
+        }
+
+        if (userData.isVIP) {
+          document.getElementById("vipBadge").classList.remove("hidden");
+          document.getElementById("navUpgradeBtn").classList.add("hidden");
+        } else {
+          document.getElementById("vipBadge").classList.add("hidden");
+          document.getElementById("navUpgradeBtn").classList.remove("hidden");
+        }
+      } catch (err) {
+        console.error("Firestore sync error:", err);
+      }
+    }
+
+    // Google Login
+    window.handleGoogleLogin = async () => {
+      try {
+        await signInWithPopup(auth, googleProvider);
+        closeModal("authModal");
+        showToast("✅ Signed in successfully!");
+      } catch (err) {
+        document.getElementById("authError").textContent = err.message;
+        document.getElementById("authError").classList.remove("hidden");
+      }
+    };
+
+    // Email/Password Login or Register
+    window.handleEmailAuth = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPassword").value;
+      const errBox = document.getElementById("authError");
+      errBox.classList.add("hidden");
+
+      try {
+        if (authMode === "register") {
+          await createUserWithEmailAndPassword(auth, email, pass);
+          showToast("🎉 Account created & signed in!");
+        } else {
+          await signInWithEmailAndPassword(auth, email, pass);
+          showToast("✅ Welcome back!");
+        }
+        closeModal("authModal");
+      } catch (err) {
+        errBox.textContent = err.message.replace("Firebase: ", "");
+        errBox.classList.remove("hidden");
+      }
+    };
+
+    window.handleLogout = async () => {
+      await signOut(auth);
+      showToast("Signed out.");
+    };
+
+    // Checkout Handlers (Redirects to Gumroad with user's email pre-filled)
+    window.buyVIP = () => {
+      if (!currentUser) {
+        closeModal("vipModal");
+        openModal("authModal");
+        showToast("⚠️ Please sign in first so we can link your VIP Pass!");
+        return;
+      }
+      const url = `${GUMROAD_VIP_URL}?wanted=true&email=${encodeURIComponent(currentUser.email)}`;
+      window.open(url, "_blank");
+    };
+
+    window.openSingleUnlock = (promptId, title) => {
+      if (!currentUser) {
+        openModal("authModal");
+        showToast("⚠️ Please sign in first to unlock prompts!");
+        return;
+      }
+      selectedSinglePromptId = promptId;
+      document.getElementById("singleModalTitle").textContent = title;
+      openModal("singleModal");
+    };
+
+    window.buySinglePrompt = () => {
+      if (!currentUser) return;
+      const url = `${GUMROAD_SINGLE_URL}?wanted=true&email=${encodeURIComponent(currentUser.email)}`;
+      window.open(url, "_blank");
+    };
+
+    // Copy Prompt
+    window.copyPromptText = (id) => {
+      const item = PROMPTS.find(p => p.id === id);
+      if (!item) return;
+      navigator.clipboard.writeText(item.fullPrompt);
+      showToast("📋 Prompt copied to clipboard!");
+    };
+
+    // Category Filter
+    window.setCategory = (cat) => {
+      selectedCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add("bg-pink-600", "text-white");
+          btn.classList.remove("bg-white/5", "text-zinc-300");
+        } else {
+          btn.classList.remove("bg-pink-600", "text-white");
+          btn.classList.add("bg-white/5", "text-zinc-300");
+        }
+      });
+      renderPrompts();
+    };
+
+    // Render Prompt Cards
+    window.renderPrompts = () => {
+      const grid = document.getElementById("promptsGrid");
+      const term = document.getElementById("searchInput").value.toLowerCase();
+      grid.innerHTML = "";
+
+      const filtered = PROMPTS.filter(p => {
+        const matchesCat =
+          selectedCategory === "ALL" ||
+          (selectedCategory === "FREE" && p.isFree) ||
+          p.category === selectedCategory;
+        const matchesSearch =
+          p.title.toLowerCase().includes(term) ||
+          p.tool.toLowerCase().includes(term) ||
+          p.preview.toLowerCase().includes(term);
+        return matchesCat && matchesSearch;
+      });
+
+      filtered.forEach(p => {
+        const isUnlocked =
+          p.isFree ||
+          userData.isVIP ||
+          (Array.isArray(userData.unlockedPrompts) && userData.unlockedPrompts.includes(p.id));
+
+        const card = document.createElement("div");
+        card.className = "rounded-3xl bg-[#101018] border border-white/10 p-5 flex flex-col justify-between hover:border-pink-500/40 transition";
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] font-semibold text-purple-300">${p.category}</span>
+              ${
+                p.isFree
+                  ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">FREE</span>`
+                  : isUnlocked
+                  ? `<span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-[11px] font-bold">🔓 UNLOCKED</span>`
+                  : `<span class="px-2.5 py-1 rounded-lg bg-pink-500/15 text-pink-300 text-[11px] font-bold">🔒 PRO • $1.49</span>`
+              }
+            </div>
+            <h3 class="font-bold text-base text-white mb-1">${p.title}</h3>
+            <p class="text-[11px] text-zinc-400 mb-3">Optimized for: <span class="text-zinc-200 font-medium">${p.tool}</span></p>
+
+            <div class="p-3.5 rounded-2xl bg-black/50 border border-white/5 text-xs text-zinc-300 leading-relaxed mb-4">
+              ${
+                isUnlocked
+                  ? `<p>${p.fullPrompt}</p>`
+                  : `<p>${p.preview}</p><p class="prompt-blur mt-1">ultra cinematic lighting 8k resolution unreal engine render camera movement volumetric fog...</p>`
+              }
+            </div>
+          </div>
+
+          <div>
+            ${
+              isUnlocked
+                ? `<button onclick="copyPromptText('${p.id}')" class="w-full py-3 rounded-xl bg-white/10 hover:bg-pink-600 text-white font-bold text-xs transition">
+                    📋 Copy Full Prompt
+                  </button>`
+                : `<button onclick="openSingleUnlock('${p.id}', '${p.title.replace(/'/g, "\'")}')" class="w-full py-3 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:opacity-95 text-white font-bold text-xs shadow-lg shadow-pink-600/20 transition">
+                    🔓 Unlock Prompt ($1.49 or VIP)
+                  </button>`
+            }
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    };
+
+    // ADMIN FUNCTIONS (Find user by email in Firestore & update access)
+    window.adminSetVIP = async (status) => {
+      const targetEmail = document.getElementById("adminTargetEmail").value.trim().toLowerCase();
+      const statusMsg = document.getElementById("adminStatusMsg");
+      if (!targetEmail) return;
+
+      try {
+        const q = query(collection(db, "users"), where("email", "==", targetEmail));
+        const snap = await getDocs(q);
+        if (snap.empty) {
+          statusMsg.textContent = "⚠️ User not found! Ask them to sign in to the website first.";
+          return;
+        }
+        snap.forEach(async (docSnap) => {
+          await updateDoc(doc(db, "users", docSnap.id), { isVIP: status });
+        });
+        statusMsg.textContent = status ? `✅ VIP Activated for ${targetEmail}!` : `❌ VIP Revoked for ${targetEmail}.`;
+        if (currentUser && currentUser.email.toLowerCase() === targetEmail) {
+          await syncUserFromFirestore(currentUser);
+          renderPrompts();
+        }
+      } catch (err) {
+        statusMsg.textContent = "Error: " + err.message;
+      }
+    };
+
+    window.adminUnlockSingle = async () => {
+      const targetEmail = document.getElementById("adminTargetEmail").value.trim().toLowerCase();
+      const promptId = document.getElementById("adminPromptSelect").value;
+      const statusMsg = document.getElementById("adminStatusMsg");
+      if (!targetEmail) return;
+
+      try {
+        const q = query(collection(db, "users"), where("email", "==", targetEmail));
+        const snap = await getDocs(q);
+        if (snap.empty) {
+          statusMsg.textContent = "⚠️ User not found! Ask them to sign in first.";
+          return;
+        }
+        snap.forEach(async (docSnap) => {
+          await updateDoc(doc(db, "users", docSnap.id), {
+            unlockedPrompts: arrayUnion(promptId)
+          });
+        });
+        statusMsg.textContent = `✅ Unlocked prompt ${promptId.toUpperCase()} for ${targetEmail}!`;
+        if (currentUser && currentUser.email.toLowerCase() === targetEmail) {
+          await syncUserFromFirestore(currentUser);
+          renderPrompts();
+        }
+      } catch (err) {
+        statusMsg.textContent = "Error: " + err.message;
+      }
+    };
+
+    // Initial Render
+    renderPrompts();
+  </script>
+</body>
+</html>
